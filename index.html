@@ -1,1119 +1,710 @@
 <!DOCTYPE html>
 <html lang="en" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Tri-State's Erosion Control Experts | R.E.B.T. Construction, LLC</title>
-    <meta
-        name="description"
-        content="Based in Northern Kentucky, R.E.B.T. Construction, LLC provides reliable erosion control, silt fence installation, site stabilization, and stormwater compliance across the Ohio Valley, Greater Cincinnati, and portions of Indiana since 2004."
-    >
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>The Tri-State's Erosion Control Experts | R.E.B.T. Construction, LLC</title>
+  <meta name="description" content="R.E.B.T. Construction, LLC — The Tri-State's erosion control experts serving Northern Kentucky, the Ohio Valley, Greater Cincinnati, and portions of Indiana since 2004.">
 
-    <!-- Tailwind CSS CDN -->
-    <script src="https://cdn.tailwindcss.com"></script>
-
-    <!-- Font Awesome 6 -->
-    <link
-        href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css"
-        rel="stylesheet"
-    >
-
-    <!-- Google Font: Inter -->
-    <link
-        href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap"
-        rel="stylesheet"
-    >
-
-    <!-- Supabase JS v2 CDN -->
-    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-    <!-- Tailwind Custom Configuration -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif']
-                    },
-                    colors: {
-                        brand: {
-                            navy: '#0F172A',
-                            slate: '#334155',
-                            red: '#DC2626',
-                            light: '#F8FAFC'
-                        }
-                    }
-                }
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              black: '#0A0A0A',
+              charcoal: '#171717',
+              dark: '#262626',
+              red: '#DC2626',
+              redDark: '#B91C1C',
+              light: '#F8FAFC'
             }
-        };
-    </script>
+          }
+        }
+      }
+    }
+  </script>
 
-    <style>
-        /* Hero background with layered local photo and Google Drive fallback */
-        .hero-bg {
-            background-image:
-                linear-gradient(
-                    rgba(15, 23, 42, 0.72),
-                    rgba(15, 23, 42, 0.88)
-                ),
-                url('images/hero-image.jpg'),
-                url('https://lh3.googleusercontent.com/d/1hEDVXnBYbA6dkErhLigqIMJ-myuv48L8=w1920');
-            background-size: cover;
-            background-position: center;
-            background-repeat: no-repeat;
-            background-attachment: fixed;
-        }
+  <!-- Font Awesome Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
 
-        /* Disable fixed background attachment on mobile for smooth scrolling */
-        @media (max-width: 768px) {
-            .hero-bg {
-                background-attachment: scroll;
-            }
-        }
+  <!-- Supabase JS v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
-        /* Offset anchor scroll positions beneath fixed navbar */
-        section[id] {
-            scroll-margin-top: 80px;
-        }
+  <style>
+    .hero-bg {
+      background-color: #0A0A0A;
+      background-image:
+        radial-gradient(circle at 80% 20%, rgba(220, 38, 38, 0.16), transparent 45%),
+        linear-gradient(to bottom, rgba(10, 10, 10, 0.92), rgba(23, 23, 23, 0.98)),
+        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+    }
 
-        /* Smooth shrinking header transition */
-        #site-header .header-inner {
-            transition: height 300ms ease;
-        }
-        #site-header.header-scrolled .header-inner {
-            height: 4.25rem;
-        }
+    #site-header .header-inner {
+      transition: height 250ms ease;
+    }
 
-        /* Accessible screen-reader-only utility */
-        .sr-only {
-            position: absolute;
-            width: 1px;
-            height: 1px;
-            padding: 0;
-            margin: -1px;
-            overflow: hidden;
-            clip: rect(0, 0, 0, 0);
-            white-space: nowrap;
-            border: 0;
-        }
-    </style>
+    #site-header.header-scrolled .header-inner {
+      height: 4rem;
+    }
+  </style>
 </head>
-<body class="font-sans text-brand-slate bg-brand-light antialiased selection:bg-brand-red selection:text-white overflow-x-hidden">
+<body id="top" class="font-sans text-brand-charcoal bg-brand-light antialiased selection:bg-brand-red selection:text-white">
 
-    <!-- 1. Sticky / Shrinking Header -->
-    <header
-        id="site-header"
-        class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-sm shadow-sm z-50 transition-all duration-300"
-    >
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="header-inner flex justify-between items-center h-20">
-                <!-- Logo & Brand Name -->
-                <div class="flex-shrink-0 flex items-center">
-                    <a
-                        href="#top"
-                        class="flex items-center gap-3"
-                        aria-label="R.E.B.T. Construction, LLC home"
-                    >
-                        <img
-                            src="images/rebt-logo.png"
-                            alt="R.E.B.T. Construction Logo"
-                            class="h-11 w-auto object-contain rounded"
-                            onerror="this.style.display='none'"
-                        >
-                        <div class="flex flex-col">
-                            <span class="font-extrabold text-lg sm:text-xl lg:text-2xl tracking-tighter text-brand-navy uppercase leading-none">
-                                R.E.B.T. <span class="text-brand-red">Construction, LLC</span>
-                            </span>
-                            <div class="flex items-center gap-2 mt-1">
-                                <span class="text-[10px] sm:text-xs font-semibold tracking-widest text-brand-slate uppercase">
-                                    Est. 2004
-                                </span>
-                                <span class="text-gray-300 text-xs" aria-hidden="true">|</span>
-                                <span class="text-[10px] sm:text-xs font-bold tracking-wider text-brand-red uppercase">
-                                    Erosion Control Experts
-                                </span>
-                            </div>
-                        </div>
-                    </a>
+  <!-- Sticky Navigation -->
+  <header id="site-header" class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200 z-50 transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="header-inner flex justify-between items-center h-20">
+        <!-- Typographic Brand Logo -->
+        <a href="#top" class="flex flex-col" aria-label="R.E.B.T. Construction, LLC Home">
+          <span class="font-extrabold text-xl sm:text-2xl tracking-tight text-brand-black uppercase leading-none">
+            R.E.B.T. <span class="text-brand-red">Construction</span>
+          </span>
+          <span class="text-[10px] sm:text-xs font-semibold tracking-widest text-gray-600 uppercase mt-1">
+            Est. 2004 &bull; Erosion Control Experts
+          </span>
+        </a>
+
+        <!-- Desktop Navigation -->
+        <nav class="hidden lg:flex items-center space-x-6" aria-label="Main navigation">
+          <a href="#about" class="text-brand-charcoal hover:text-brand-red text-sm font-semibold transition-colors">About Us</a>
+          <a href="#services" class="text-brand-charcoal hover:text-brand-red text-sm font-semibold transition-colors">Services</a>
+          <a href="#products" class="text-brand-charcoal hover:text-brand-red text-sm font-semibold transition-colors inline-flex items-center gap-1.5">
+            Products
+            <span class="text-[10px] font-bold uppercase tracking-wider bg-brand-red/10 text-brand-red px-2 py-0.5 rounded-full">Soon</span>
+          </a>
+          <a href="#values" class="text-brand-charcoal hover:text-brand-red text-sm font-semibold transition-colors">Core Values</a>
+          <a href="#newsletter" class="text-brand-charcoal hover:text-brand-red text-sm font-semibold transition-colors">Updates</a>
+          <a href="#contact" class="bg-brand-red hover:bg-brand-redDark text-white px-5 py-2.5 rounded-md text-sm font-bold shadow-sm transition-colors">
+            Request Assessment
+          </a>
+        </nav>
+
+        <!-- Mobile Menu Button -->
+        <button id="mobile-menu-btn" type="button" class="lg:hidden inline-flex items-center justify-center p-2 rounded-md text-brand-black hover:text-brand-red focus:outline-none" aria-label="Toggle navigation menu" aria-expanded="false">
+          <i class="fas fa-bars text-2xl"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobile-menu" class="hidden lg:hidden bg-white border-t border-gray-200 shadow-lg">
+      <div class="px-4 pt-3 pb-6 space-y-1">
+        <a href="#about" class="block px-3 py-3 text-base font-semibold text-brand-charcoal hover:bg-gray-100 hover:text-brand-red rounded-md">About Us</a>
+        <a href="#services" class="block px-3 py-3 text-base font-semibold text-brand-charcoal hover:bg-gray-100 hover:text-brand-red rounded-md">Services</a>
+        <a href="#products" class="block px-3 py-3 text-base font-semibold text-brand-charcoal hover:bg-gray-100 hover:text-brand-red rounded-md">
+          Products Coming Soon
+        </a>
+        <a href="#values" class="block px-3 py-3 text-base font-semibold text-brand-charcoal hover:bg-gray-100 hover:text-brand-red rounded-md">Core Values</a>
+        <a href="#newsletter" class="block px-3 py-3 text-base font-semibold text-brand-charcoal hover:bg-gray-100 hover:text-brand-red rounded-md">Industry Updates</a>
+        <a href="#contact" class="block mt-3 text-center bg-brand-red hover:bg-brand-redDark text-white px-4 py-3 rounded-md text-base font-bold">
+          Request a Site Assessment
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section -->
+    <section class="hero-bg pt-36 pb-24 sm:pt-44 sm:pb-32 text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl">
+          <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 mb-6">
+            <span class="flex h-2 w-2 rounded-full bg-brand-red mr-2.5 animate-pulse" aria-hidden="true"></span>
+            <span class="text-xs sm:text-sm font-semibold text-gray-200 uppercase tracking-wider">
+              Serving Builders &amp; Developers Since 2004
+            </span>
+          </div>
+
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+            The Tri-State's
+            <span class="block text-brand-red">Erosion Control Experts</span>
+          </h1>
+
+          <p class="text-lg sm:text-xl text-gray-300 leading-relaxed mb-10 max-w-2xl">
+            Family-owned erosion and sediment control specialists helping contractors, homebuilders, and developers stay compliant across Northern Kentucky, the Ohio Valley, Greater Cincinnati, and portions of Indiana.
+          </p>
+
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="#contact" class="bg-brand-red hover:bg-brand-redDark text-white px-8 py-4 rounded-md font-bold text-lg text-center shadow-lg shadow-red-600/20 transition-all">
+              Request a Site Assessment
+            </a>
+            <a href="#services" class="bg-transparent border-2 border-white/80 hover:bg-white hover:text-brand-black text-white px-8 py-4 rounded-md font-bold text-lg text-center transition-all">
+              Explore Our Services
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section (No Photo Placeholders — Clean Highlights Card) -->
+    <section id="about" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+          <!-- Story Text -->
+          <div class="lg:col-span-7">
+            <h2 class="text-brand-red font-bold tracking-wider uppercase text-sm mb-2">Our Story</h2>
+            <h3 class="text-3xl md:text-4xl font-extrabold text-brand-black mb-6">
+              Built on Family, Grounded in Faith.
+            </h3>
+            <p class="text-gray-700 mb-5 leading-relaxed">
+              Established in 2004, R.E.B.T. Construction, LLC is a family-owned company dedicated to protecting construction sites, surrounding property, and local waterways. For over 20 years, we have delivered dependable erosion and sediment control solutions that keep job sites compliant and projects moving on schedule.
+            </p>
+            <p class="text-gray-700 mb-8 leading-relaxed">
+              Our name stands for the foundation of our family: <strong>Robert, Eric, Brian, and Timothy</strong>. What started as a family-run operation in Northern Kentucky has grown into a trusted trade partner for major homebuilders, commercial developers, and property owners across the Tri-State region.
+            </p>
+
+            <ul class="space-y-3.5">
+              <li class="flex items-start">
+                <i class="fas fa-check-circle text-brand-red mt-1 mr-3 text-lg" aria-hidden="true"></i>
+                <span class="text-brand-black font-medium">Family-led with hands-on field experience on every site.</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-check-circle text-brand-red mt-1 mr-3 text-lg" aria-hidden="true"></i>
+                <span class="text-brand-black font-medium">Deeply rooted in Union, Kentucky and the Tri-State construction community.</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-check-circle text-brand-red mt-1 mr-3 text-lg" aria-hidden="true"></i>
+                <span class="text-brand-black font-medium">Committed to doing the job right the first time with honest communication.</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Brand Highlights Panel -->
+          <div class="lg:col-span-5">
+            <div class="bg-brand-black text-white rounded-2xl p-8 sm:p-10 shadow-xl border-t-4 border-brand-red">
+              <p class="text-xs font-bold uppercase tracking-widest text-brand-red mb-6">R.E.B.T. At a Glance</p>
+              <div class="grid grid-cols-2 gap-6">
+                <div class="border-l-2 border-brand-red pl-4">
+                  <p class="text-3xl sm:text-4xl font-extrabold text-white">20+</p>
+                  <p class="text-xs sm:text-sm text-gray-400 mt-1">Years in Business</p>
                 </div>
-
-                <!-- Desktop Navigation -->
-                <nav
-                    class="hidden lg:flex items-center space-x-6"
-                    aria-label="Main navigation"
-                >
-                    <a href="#about" class="text-brand-slate hover:text-brand-red px-2 py-2 text-sm font-semibold transition-colors">
-                        About
-                    </a>
-                    <a href="#services" class="text-brand-slate hover:text-brand-red px-2 py-2 text-sm font-semibold transition-colors">
-                        Services
-                    </a>
-                    <a href="#projects" class="text-brand-slate hover:text-brand-red px-2 py-2 text-sm font-semibold transition-colors">
-                        Projects
-                    </a>
-                    <a href="#values" class="text-brand-slate hover:text-brand-red px-2 py-2 text-sm font-semibold transition-colors">
-                        Values
-                    </a>
-                    <a href="#newsletter" class="text-brand-slate hover:text-brand-red px-2 py-2 text-sm font-semibold transition-colors">
-                        Updates
-                    </a>
-                    <a href="#contact" class="text-brand-slate hover:text-brand-red px-2 py-2 text-sm font-semibold transition-colors">
-                        Contact
-                    </a>
-                </nav>
-
-                <!-- Desktop CTA Button -->
-                <div class="hidden lg:flex items-center">
-                    <a
-                        href="#contact"
-                        class="bg-brand-red hover:bg-red-700 text-white px-5 py-2.5 rounded-lg font-bold text-sm shadow-lg shadow-red-500/25 transition-all transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2"
-                    >
-                        Request a Site Assessment
-                    </a>
+                <div class="border-l-2 border-brand-red pl-4">
+                  <p class="text-3xl sm:text-4xl font-extrabold text-white">2004</p>
+                  <p class="text-xs sm:text-sm text-gray-400 mt-1">Year Founded</p>
                 </div>
-
-                <!-- Mobile Menu Toggle Button -->
-                <div class="lg:hidden flex items-center">
-                    <button
-                        id="mobile-menu-btn"
-                        type="button"
-                        class="text-brand-navy hover:text-brand-red focus:outline-none focus:ring-2 focus:ring-brand-red rounded-lg p-3"
-                        aria-label="Toggle navigation menu"
-                        aria-controls="mobile-menu"
-                        aria-expanded="false"
-                    >
-                        <i class="fas fa-bars text-2xl" aria-hidden="true"></i>
-                    </button>
+                <div class="border-l-2 border-brand-red pl-4">
+                  <p class="text-3xl sm:text-4xl font-extrabold text-white">3 States</p>
+                  <p class="text-xs sm:text-sm text-gray-400 mt-1">KY, OH &amp; IN Coverage</p>
                 </div>
+                <div class="border-l-2 border-brand-red pl-4">
+                  <p class="text-3xl sm:text-4xl font-extrabold text-white">100%</p>
+                  <p class="text-xs sm:text-sm text-gray-400 mt-1">Family-Owned</p>
+                </div>
+              </div>
+              <div class="mt-8 pt-6 border-t border-white/10">
+                <p class="text-sm text-gray-300 leading-relaxed">
+                  Based in <strong class="text-white">Union, Kentucky</strong>, serving Northern Kentucky, the Ohio Valley, Greater Cincinnati, and portions of Indiana.
+                </p>
+              </div>
             </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Services Section (Tim's 3-Category Structure) -->
+    <section id="services" class="py-20 bg-brand-light border-t border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-brand-red font-bold tracking-wider uppercase text-sm mb-2">What We Do</h2>
+          <h3 class="text-3xl md:text-4xl font-extrabold text-brand-black mb-4">
+            Erosion Control &amp; Site Services
+          </h3>
+          <p class="text-gray-600 max-w-2xl mx-auto">
+            Specialized sediment control, stormwater compliance, and site stabilization tailored to residential subdivisions and commercial developments.
+          </p>
         </div>
 
-        <!-- Mobile Navigation Drawer -->
-        <div
-            id="mobile-menu"
-            class="hidden lg:hidden bg-white border-t border-gray-100 shadow-xl absolute w-full left-0"
-        >
-            <nav class="px-4 pt-3 pb-6 space-y-1" aria-label="Mobile navigation">
-                <a href="#about" class="block px-4 py-3 text-base font-medium text-brand-slate hover:bg-gray-50 hover:text-brand-red rounded-lg">
-                    About
-                </a>
-                <a href="#services" class="block px-4 py-3 text-base font-medium text-brand-slate hover:bg-gray-50 hover:text-brand-red rounded-lg">
-                    Services
-                </a>
-                <a href="#projects" class="block px-4 py-3 text-base font-medium text-brand-slate hover:bg-gray-50 hover:text-brand-red rounded-lg">
-                    Projects
-                </a>
-                <a href="#values" class="block px-4 py-3 text-base font-medium text-brand-slate hover:bg-gray-50 hover:text-brand-red rounded-lg">
-                    Values
-                </a>
-                <a href="#newsletter" class="block px-4 py-3 text-base font-medium text-brand-slate hover:bg-gray-50 hover:text-brand-red rounded-lg">
-                    Updates
-                </a>
-                <a href="#contact" class="block px-4 py-3 text-base font-medium text-brand-slate hover:bg-gray-50 hover:text-brand-red rounded-lg">
-                    Contact
-                </a>
-                <a
-                    href="#contact"
-                    class="block mt-4 text-center bg-brand-red hover:bg-red-700 text-white px-4 py-3.5 rounded-lg font-bold shadow-md transition-colors"
-                >
-                    Request a Site Assessment
-                </a>
-            </nav>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+          <!-- Category 1: Primary Erosion Control Services -->
+          <article class="bg-white rounded-xl p-8 shadow-md border-t-4 border-brand-red flex flex-col">
+            <div class="w-12 h-12 bg-brand-black text-brand-red rounded-lg flex items-center justify-center mb-6">
+              <i class="fas fa-shield-alt text-xl" aria-hidden="true"></i>
+            </div>
+            <h4 class="text-xl font-extrabold text-brand-black mb-4">Primary Erosion Control Services</h4>
+            <ul class="space-y-3 text-gray-700 text-sm leading-relaxed flex-1">
+              <li class="flex items-start">
+                <i class="fas fa-chevron-right text-brand-red text-xs mt-1.5 mr-2.5" aria-hidden="true"></i>
+                <span><strong>Silt Fence:</strong> Regular and wire-backed silt fence installation.</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-chevron-right text-brand-red text-xs mt-1.5 mr-2.5" aria-hidden="true"></i>
+                <span><strong>Waddle Tubes:</strong> Straw or compost filled, with stakes available for stability and boundary setting.</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-chevron-right text-brand-red text-xs mt-1.5 mr-2.5" aria-hidden="true"></i>
+                <span><strong>Swale Protection:</strong> Straw bales and rock check installations.</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-chevron-right text-brand-red text-xs mt-1.5 mr-2.5" aria-hidden="true"></i>
+                <span><strong>Straw Mat Installation:</strong> Slope and soil stabilization matting.</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-chevron-right text-brand-red text-xs mt-1.5 mr-2.5" aria-hidden="true"></i>
+                <span><strong>Storm Drain Inlet Protection:</strong> Installation and maintenance using baskets or fabric.</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-chevron-right text-brand-red text-xs mt-1.5 mr-2.5" aria-hidden="true"></i>
+                <span><strong>Street Sweeping:</strong> Construction roadway and subdivision sweeping.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Category 2: Site Stabilization -->
+          <article class="bg-white rounded-xl p-8 shadow-md border-t-4 border-brand-black flex flex-col">
+            <div class="w-12 h-12 bg-brand-black text-brand-red rounded-lg flex items-center justify-center mb-6">
+              <i class="fas fa-layer-group text-xl" aria-hidden="true"></i>
+            </div>
+            <h4 class="text-xl font-extrabold text-brand-black mb-4">Site Stabilization</h4>
+            <p class="text-gray-600 text-sm mb-5 leading-relaxed">
+              Precision grading to establish proper drainage, protect neighboring lots, and prepare sites for the next phase of construction.
+            </p>
+            <ul class="space-y-3 text-gray-700 text-sm leading-relaxed flex-1">
+              <li class="flex items-start">
+                <i class="fas fa-chevron-right text-brand-red text-xs mt-1.5 mr-2.5" aria-hidden="true"></i>
+                <span><strong>Rough Grading:</strong> Initial lot shaping and drainage prep.</span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-chevron-right text-brand-red text-xs mt-1.5 mr-2.5" aria-hidden="true"></i>
+                <span><strong>Final Grading:</strong> Finish contour work ready for seed, sod, or stabilization.</span>
+              </li>
+            </ul>
+          </article>
+
+          <!-- Category 3: Other Services -->
+          <article class="bg-white rounded-xl p-8 shadow-md border-t-4 border-brand-black flex flex-col">
+            <div class="w-12 h-12 bg-brand-black text-brand-red rounded-lg flex items-center justify-center mb-6">
+              <i class="fas fa-tools text-xl" aria-hidden="true"></i>
+            </div>
+            <h4 class="text-xl font-extrabold text-brand-black mb-4">Other Site Services</h4>
+            <ul class="space-y-3 text-gray-700 text-sm leading-relaxed flex-1">
+              <li class="flex items-start">
+                <i class="fas fa-chevron-right text-brand-red text-xs mt-1.5 mr-2.5" aria-hidden="true"></i>
+                <span><strong>Safety Fence Installation</strong></span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-chevron-right text-brand-red text-xs mt-1.5 mr-2.5" aria-hidden="true"></i>
+                <span><strong>Yard &amp; House Cleanup</strong></span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-chevron-right text-brand-red text-xs mt-1.5 mr-2.5" aria-hidden="true"></i>
+                <span><strong>Deck Pier Digs</strong></span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-chevron-right text-brand-red text-xs mt-1.5 mr-2.5" aria-hidden="true"></i>
+                <span><strong>Concrete Washout Setup &amp; Cleanout</strong></span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-chevron-right text-brand-red text-xs mt-1.5 mr-2.5" aria-hidden="true"></i>
+                <span><strong>Temporary Driveway Setup</strong></span>
+              </li>
+              <li class="flex items-start">
+                <i class="fas fa-chevron-right text-brand-red text-xs mt-1.5 mr-2.5" aria-hidden="true"></i>
+                <span><strong>Conductor Line Installation</strong></span>
+              </li>
+            </ul>
+          </article>
         </div>
-    </header>
+      </div>
+    </section>
 
-    <main id="top">
-        <!-- 2. Hero Section -->
-        <section class="hero-bg min-h-screen flex items-center pt-24 pb-16">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
-                <div class="max-w-3xl text-left">
-                    <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-brand-slate/60 border border-white/20 backdrop-blur-sm mb-6">
-                        <span
-                            class="flex h-2.5 w-2.5 rounded-full bg-brand-red mr-2.5 animate-pulse"
-                            aria-hidden="true"
-                        ></span>
-                        <span class="text-xs sm:text-sm font-semibold text-gray-100 uppercase tracking-wider">
-                            Erosion &amp; Sediment Control Specialists
-                        </span>
-                    </div>
-
-                    <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold text-white leading-tight mb-6">
-                        The Tri-State's
-                        <span class="block text-brand-red mt-1">
-                            Erosion Control Experts
-                        </span>
-                    </h1>
-
-                    <p class="text-lg sm:text-xl text-gray-200 mb-9 max-w-2xl leading-relaxed">
-                        Based in Northern Kentucky, providing reliable erosion control, site stabilization, and stormwater compliance to contractors and developers across the Ohio Valley, including Greater Cincinnati and portions of Indiana.
-                    </p>
-
-                    <div class="flex flex-col sm:flex-row gap-4">
-                        <a
-                            href="#contact"
-                            class="bg-brand-red hover:bg-red-700 text-white px-8 py-4 rounded-lg font-bold text-lg text-center shadow-lg shadow-red-500/25 transition-all transform hover:-translate-y-0.5 focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 focus:ring-offset-brand-navy"
-                        >
-                            Request a Site Assessment
-                        </a>
-                        <a
-                            href="#services"
-                            class="bg-transparent border-2 border-white hover:bg-white/10 text-white px-8 py-4 rounded-lg font-bold text-lg text-center transition-all focus:outline-none focus:ring-2 focus:ring-white focus:ring-offset-2 focus:ring-offset-brand-navy"
-                        >
-                            See Our Services
-                        </a>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 3. About Section -->
-        <section id="about" class="py-20 bg-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
-                    <!-- Left Visual -->
-                    <div class="relative group">
-                        <div
-                            class="absolute -inset-2 bg-gradient-to-r from-brand-red to-brand-navy rounded-xl blur opacity-20 group-hover:opacity-35 transition duration-700"
-                            aria-hidden="true"
-                        ></div>
-                        <img
-                            src="images/about-crew.jpg"
-                            alt="R.E.B.T. Construction family-owned erosion control team"
-                            class="relative rounded-xl shadow-2xl w-full h-auto object-cover"
-                            loading="lazy"
-                            onerror="this.onerror=null; this.src='https://placehold.co/800x600/0F172A/FFFFFF?text=R.E.B.T.+Family+Business+Since+2004';"
-                        >
-                        <!-- Floating Experience Badge -->
-                        <div class="absolute -bottom-6 -right-4 sm:-right-6 bg-brand-red text-white p-5 sm:p-6 rounded-xl shadow-xl hidden md:block">
-                            <p class="text-4xl font-extrabold leading-none mb-1">20+</p>
-                            <p class="text-xs sm:text-sm font-semibold uppercase tracking-wider">
-                                Years of<br>Excellence
-                            </p>
-                        </div>
-                    </div>
-
-                    <!-- Right Content -->
-                    <div>
-                        <h2 class="text-brand-red font-bold tracking-wider uppercase text-sm mb-2">
-                            Our Story
-                        </h2>
-                        <h3 class="text-3xl md:text-4xl font-extrabold text-brand-navy mb-6">
-                            Built on Family, Grounded in Faith.
-                        </h3>
-                        <p class="text-gray-600 mb-6 leading-relaxed">
-                            Established in 2004, R.E.B.T. Construction, LLC is a family-owned company dedicated to protecting construction sites, property, and waterways across the Tri-State. For more than 20 years, we have provided reliable erosion and sediment control solutions that help projects stay compliant, minimize environmental impact, and move forward with confidence.
-                        </p>
-                        <p class="text-gray-600 mb-8 leading-relaxed">
-                            Our name represents the foundation of our company:
-                            <strong class="text-brand-navy">Robert, Eric, Brian, and Timothy</strong>.
-                            What began as a family business has grown into a trusted partner for contractors, developers, and property owners throughout Northern Kentucky, Greater Cincinnati, and Indiana. While our company has grown over the years, our values remain the same: faith, integrity, hard work, and treating every customer like part of the family.
-                        </p>
-
-                        <ul class="space-y-4">
-                            <li class="flex items-start">
-                                <i class="fas fa-check-circle text-brand-red mt-1 mr-3 text-lg" aria-hidden="true"></i>
-                                <span class="text-brand-slate font-medium">
-                                    Founder-led with hands-on leadership.
-                                </span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fas fa-check-circle text-brand-red mt-1 mr-3 text-lg" aria-hidden="true"></i>
-                                <span class="text-brand-slate font-medium">
-                                    Deeply rooted in Northern Kentucky &amp; the Tri-State.
-                                </span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fas fa-check-circle text-brand-red mt-1 mr-3 text-lg" aria-hidden="true"></i>
-                                <span class="text-brand-slate font-medium">
-                                    Focused on building lasting relationships.
-                                </span>
-                            </li>
-                        </ul>
-                    </div>
-                </div>
-            </div>
-        </section>
-
-        <!-- 4. Services Section (3-Column Structured Grid) -->
-        <section id="services" class="py-20 bg-brand-light">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16">
-                    <h2 class="text-brand-red font-bold tracking-wider uppercase text-sm mb-2">
-                        Our Services
-                    </h2>
-                    <h3 class="text-3xl md:text-4xl font-extrabold text-brand-navy mb-4">
-                        Erosion &amp; Sediment Control Solutions
-                    </h3>
-                    <p class="text-gray-600 max-w-2xl mx-auto">
-                        Providing reliable erosion control, site stabilization, and stormwater compliance services across Northern Kentucky, Greater Cincinnati, and Indiana since 2004.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
-                    <!-- Card 1: Primary Erosion Control Services -->
-                    <article class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transition-all border-t-4 border-brand-red flex flex-col">
-                        <div class="flex items-center gap-4 mb-6">
-                            <div class="w-14 h-14 bg-brand-light rounded-lg flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-shield-alt text-2xl text-brand-red" aria-hidden="true"></i>
-                            </div>
-                            <h4 class="text-xl font-bold text-brand-navy">
-                                Primary Erosion Control Services
-                            </h4>
-                        </div>
-                        <ul class="space-y-3.5 text-sm text-gray-600 leading-relaxed flex-1">
-                            <li class="flex items-start">
-                                <i class="fas fa-check text-brand-red mt-1 mr-3 flex-shrink-0" aria-hidden="true"></i>
-                                <span><strong class="text-brand-navy">Silt Fence:</strong> Regular and wire-backed installation</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fas fa-check text-brand-red mt-1 mr-3 flex-shrink-0" aria-hidden="true"></i>
-                                <span><strong class="text-brand-navy">Waddle Tubes:</strong> Straw or compost filled, with optional stakes for stability and boundary setting</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fas fa-check text-brand-red mt-1 mr-3 flex-shrink-0" aria-hidden="true"></i>
-                                <span><strong class="text-brand-navy">Swale Protection:</strong> Straw bales and rock check dams</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fas fa-check text-brand-red mt-1 mr-3 flex-shrink-0" aria-hidden="true"></i>
-                                <span><strong class="text-brand-navy">Straw Mat Installation:</strong> Slope and disturbed soil protection</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fas fa-check text-brand-red mt-1 mr-3 flex-shrink-0" aria-hidden="true"></i>
-                                <span><strong class="text-brand-navy">Storm Drain Inlet Protection:</strong> Installation and maintenance of baskets or fabric</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fas fa-check text-brand-red mt-1 mr-3 flex-shrink-0" aria-hidden="true"></i>
-                                <span><strong class="text-brand-navy">Street Sweeping:</strong> Commercial jobsite and roadway sweeping</span>
-                            </li>
-                        </ul>
-                    </article>
-
-                    <!-- Card 2: Site Stabilization -->
-                    <article class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transition-all border-t-4 border-brand-red flex flex-col">
-                        <div class="flex items-center gap-4 mb-6">
-                            <div class="w-14 h-14 bg-brand-light rounded-lg flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-mountain text-2xl text-brand-red" aria-hidden="true"></i>
-                            </div>
-                            <h4 class="text-xl font-bold text-brand-navy">
-                                Site Stabilization
-                            </h4>
-                        </div>
-                        <ul class="space-y-4 text-sm text-gray-600 leading-relaxed flex-1">
-                            <li class="flex items-start">
-                                <i class="fas fa-check text-brand-red mt-1 mr-3 flex-shrink-0" aria-hidden="true"></i>
-                                <span><strong class="text-brand-navy">Rough &amp; Final Grading:</strong> Stabilizing disturbed soil for compliance and next-phase readiness</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fas fa-check text-brand-red mt-1 mr-3 flex-shrink-0" aria-hidden="true"></i>
-                                <span><strong class="text-brand-navy">Stormwater Compliance Support:</strong> Protecting construction sites, surrounding property, and nearby waterways through every phase</span>
-                            </li>
-                        </ul>
-                    </article>
-
-                    <!-- Card 3: Other Services -->
-                    <article class="bg-white rounded-xl p-8 shadow-md hover:shadow-xl transition-all border-t-4 border-brand-red flex flex-col">
-                        <div class="flex items-center gap-4 mb-6">
-                            <div class="w-14 h-14 bg-brand-light rounded-lg flex items-center justify-center flex-shrink-0">
-                                <i class="fas fa-tools text-2xl text-brand-red" aria-hidden="true"></i>
-                            </div>
-                            <h4 class="text-xl font-bold text-brand-navy">
-                                Other Services
-                            </h4>
-                        </div>
-                        <ul class="space-y-3.5 text-sm text-gray-600 leading-relaxed flex-1">
-                            <li class="flex items-start">
-                                <i class="fas fa-check text-brand-red mt-1 mr-3 flex-shrink-0" aria-hidden="true"></i>
-                                <span class="font-medium text-brand-navy">Safety Fence Installation</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fas fa-check text-brand-red mt-1 mr-3 flex-shrink-0" aria-hidden="true"></i>
-                                <span class="font-medium text-brand-navy">Yard &amp; House Cleanup</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fas fa-check text-brand-red mt-1 mr-3 flex-shrink-0" aria-hidden="true"></i>
-                                <span class="font-medium text-brand-navy">Deck Pier Digs</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fas fa-check text-brand-red mt-1 mr-3 flex-shrink-0" aria-hidden="true"></i>
-                                <span class="font-medium text-brand-navy">Concrete Washout Setup &amp; Cleanout</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fas fa-check text-brand-red mt-1 mr-3 flex-shrink-0" aria-hidden="true"></i>
-                                <span class="font-medium text-brand-navy">Temporary Driveway Setup</span>
-                            </li>
-                            <li class="flex items-start">
-                                <i class="fas fa-check text-brand-red mt-1 mr-3 flex-shrink-0" aria-hidden="true"></i>
-                                <span class="font-medium text-brand-navy">Conductor Line Installation</span>
-                            </li>
-                        </ul>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- 5. Field Operations / Projects Spotlight Section -->
-        <section id="projects" class="py-20 bg-white border-t border-gray-100">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-14">
-                    <h2 class="text-brand-red font-bold tracking-wider uppercase text-sm mb-2">
-                        On The Job
-                    </h2>
-                    <h3 class="text-3xl md:text-4xl font-extrabold text-brand-navy mb-4">
-                        Proactive Erosion Control &amp; Site Maintenance
-                    </h3>
-                    <p class="text-gray-600 max-w-2xl mx-auto">
-                        Real-world compliance protection, perimeter reinforcement, and rapid fleet dispatch across active developments throughout the Tri-State.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
-                    <!-- Card 1: Before -->
-                    <article class="bg-brand-light rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-gray-100 flex flex-col">
-                        <div class="relative h-60 overflow-hidden bg-brand-navy">
-                            <img
-                                src="images/before-curb.jpg"
-                                alt="Muddy curb and compromised silt barriers prior to R.E.B.T. maintenance"
-                                class="w-full h-full object-cover"
-                                loading="lazy"
-                                onerror="this.onerror=null; this.src='https://placehold.co/800x500/334155/FFFFFF?text=Before:+Curb+%26+Barrier+Challenge';"
-                            >
-                            <span class="absolute top-3 left-3 bg-brand-navy/90 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                                The Challenge &mdash; Before
-                            </span>
-                        </div>
-                        <div class="p-6 flex-1">
-                            <h4 class="text-lg font-bold text-brand-navy mb-2">
-                                Compromised Perimeter &amp; Runoff Risk
-                            </h4>
-                            <p class="text-gray-600 text-sm leading-relaxed">
-                                Muddy curb and compromised silt barriers threatening stormwater inlets during active residential construction.
-                            </p>
-                        </div>
-                    </article>
-
-                    <!-- Card 2: After -->
-                    <article class="bg-brand-light rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-gray-100 flex flex-col">
-                        <div class="relative h-60 overflow-hidden bg-brand-navy">
-                            <img
-                                src="images/after-inlet.jpg"
-                                alt="Reinforced silt sock barriers and heavy-duty storm drain inlet protection"
-                                class="w-full h-full object-cover"
-                                loading="lazy"
-                                onerror="this.onerror=null; this.src='https://placehold.co/800x500/0F172A/FFFFFF?text=After:+Full+Compliance+Restored';"
-                            >
-                            <span class="absolute top-3 left-3 bg-brand-red text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                                The R.E.B.T. Solution &mdash; After
-                            </span>
-                        </div>
-                        <div class="p-6 flex-1">
-                            <h4 class="text-lg font-bold text-brand-navy mb-2">
-                                Reinforced Barriers &amp; Inlet Protection
-                            </h4>
-                            <p class="text-gray-600 text-sm leading-relaxed">
-                                Reinforced silt sock barriers, heavy-duty storm drain inlet protection, and cleared roadway bringing the site back into full compliance.
-                            </p>
-                        </div>
-                    </article>
-
-                    <!-- Card 3: Fleet -->
-                    <article class="bg-brand-light rounded-xl overflow-hidden shadow-md hover:shadow-xl transition-all border border-gray-100 flex flex-col">
-                        <div class="relative h-60 overflow-hidden bg-brand-navy">
-                            <img
-                                src="images/fleet.jpg"
-                                alt="R.E.B.T. commercial fleet equipped for erosion control dispatch"
-                                class="w-full h-full object-cover"
-                                loading="lazy"
-                                onerror="this.onerror=null; this.src='https://placehold.co/800x500/1E293B/FFFFFF?text=R.E.B.T.+Fleet+%26+Rapid+Dispatch';"
-                            >
-                            <span class="absolute top-3 left-3 bg-brand-slate/90 text-white text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full">
-                                Fleet &amp; Rapid Dispatch
-                            </span>
-                        </div>
-                        <div class="p-6 flex-1">
-                            <h4 class="text-lg font-bold text-brand-navy mb-2">
-                                Ready for Fast Tri-State Deployment
-                            </h4>
-                            <p class="text-gray-600 text-sm leading-relaxed">
-                                Commercial fleet equipped for fast silt fence, waddle tube, inlet protection, and street sweeping deployment across the Tri-State.
-                            </p>
-                        </div>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- 6. Core Values Section -->
-        <section id="values" class="py-20 bg-brand-navy text-white">
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div class="text-center mb-16">
-                    <h2 class="text-brand-red font-bold tracking-wider uppercase text-sm mb-2">
-                        Our Foundation
-                    </h2>
-                    <h3 class="text-3xl md:text-4xl font-extrabold mb-4">
-                        Values That Build Trust
-                    </h3>
-                    <p class="text-gray-400 max-w-2xl mx-auto">
-                        Our culture is deeply rooted in principles that ensure every project is completed with honor and excellence.
-                    </p>
-                </div>
-
-                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-x-8 gap-y-12">
-                    <!-- Value 1: Integrity -->
-                    <article class="text-center md:text-left">
-                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-slate/50 border border-brand-slate mb-6">
-                            <i class="fas fa-shield-alt text-2xl text-brand-red" aria-hidden="true"></i>
-                        </div>
-                        <h4 class="text-xl font-bold mb-3">Integrity</h4>
-                        <p class="text-gray-400 text-sm leading-relaxed">
-                            We do what is right, not what is easy. That means honest pricing, transparent communication, and standing firmly behind our work.
-                        </p>
-                    </article>
-
-                    <!-- Value 2: Service -->
-                    <article class="text-center md:text-left">
-                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-slate/50 border border-brand-slate mb-6">
-                            <i class="fas fa-hands-helping text-2xl text-brand-red" aria-hidden="true"></i>
-                        </div>
-                        <h4 class="text-xl font-bold mb-3">Service</h4>
-                        <p class="text-gray-400 text-sm leading-relaxed">
-                            We view our work as a service to our community. Every project is an opportunity to support our clients and protect the surrounding environment.
-                        </p>
-                    </article>
-
-                    <!-- Value 3: Quality Workmanship -->
-                    <article class="text-center md:text-left">
-                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-slate/50 border border-brand-slate mb-6">
-                            <i class="fas fa-hammer text-2xl text-brand-red" aria-hidden="true"></i>
-                        </div>
-                        <h4 class="text-xl font-bold mb-3">Quality Workmanship</h4>
-                        <p class="text-gray-400 text-sm leading-relaxed">
-                            No shortcuts. We take pride in our attention to detail and use proven practices to deliver dependable, lasting results.
-                        </p>
-                    </article>
-
-                    <!-- Value 4: Faith-Based -->
-                    <article class="text-center md:text-left">
-                        <div class="inline-flex items-center justify-center w-16 h-16 rounded-full bg-brand-slate/50 border border-brand-slate mb-6">
-                            <i class="fas fa-cross text-2xl text-brand-red" aria-hidden="true"></i>
-                        </div>
-                        <h4 class="text-xl font-bold mb-3">Faith-Based</h4>
-                        <p class="text-gray-400 text-sm leading-relaxed">
-                            Our faith shapes our sense of purpose and our ethical standards, guiding how we treat our customers, our community, and one another.
-                        </p>
-                    </article>
-                </div>
-            </div>
-        </section>
-
-        <!-- 7. Newsletter Section -->
-        <section id="newsletter" class="py-20 bg-brand-light">
-            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
-                <h2 class="text-brand-red font-bold tracking-wider uppercase text-sm mb-2">
-                    Stay Informed
-                </h2>
-                <h3 class="text-3xl md:text-4xl font-extrabold text-brand-navy mb-6">
-                    Erosion Control Updates &amp; Industry News
-                </h3>
-                <p class="text-gray-600 max-w-2xl mx-auto mb-8 leading-relaxed">
-                    Receive seasonal erosion control tips, industry updates, and regulatory or policy changes affecting contractors, developers, and property owners across the Tri-State.
-                </p>
-
-                <form id="newsletter-form" class="max-w-xl mx-auto" novalidate>
-                    <div class="flex flex-col sm:flex-row gap-3">
-                        <div class="flex-1">
-                            <label for="newsletter-email" class="sr-only">Email address</label>
-                            <input
-                                type="email"
-                                id="newsletter-email"
-                                name="email"
-                                autocomplete="email"
-                                placeholder="Enter your email address"
-                                class="w-full border border-gray-300 bg-white rounded-lg px-4 py-3.5 text-brand-navy focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-red-200 transition-colors"
-                                required
-                            >
-                        </div>
-                        <button
-                            type="submit"
-                            class="bg-brand-red hover:bg-red-700 text-white font-bold px-7 py-3.5 rounded-lg shadow-md transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 disabled:opacity-70"
-                        >
-                            Subscribe
-                        </button>
-                    </div>
-                    <p
-                        id="newsletter-status"
-                        class="hidden mt-4 text-sm font-semibold"
-                        role="status"
-                        aria-live="polite"
-                    ></p>
-                </form>
-            </div>
-        </section>
-
-        <!-- 8. Contact / Site Assessment Section -->
-        <section id="contact" class="py-20 bg-white relative overflow-hidden">
-            <div
-                class="absolute top-0 right-0 -mr-20 -mt-20 w-64 h-64 rounded-full bg-brand-light border border-gray-100 z-0"
-                aria-hidden="true"
-            ></div>
-
-            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-                <div class="bg-brand-slate rounded-2xl shadow-2xl overflow-hidden">
-                    <div class="grid grid-cols-1 lg:grid-cols-2">
-                        <!-- Left Column: Contact Info -->
-                        <div class="p-8 sm:p-10 md:p-16 bg-brand-navy text-white flex flex-col justify-between">
-                            <div>
-                                <h2 class="text-3xl font-extrabold mb-4">
-                                    Let's Protect Your Project.
-                                </h2>
-                                <p class="text-gray-400 mb-10 leading-relaxed">
-                                    Whether you're managing a commercial development, residential subdivision, or site stabilization project, our team is ready to deliver reliable erosion and sediment control solutions tailored to your needs.
-                                </p>
-
-                                <div class="space-y-6">
-                                    <!-- Location -->
-                                    <div class="flex items-start">
-                                        <i class="fas fa-map-marker-alt text-brand-red mt-1.5 text-xl w-8 text-center" aria-hidden="true"></i>
-                                        <div class="ml-4">
-                                            <h3 class="text-lg font-bold">Location</h3>
-                                            <p class="text-gray-400">
-                                                Union, Kentucky<br>
-                                                Serving Northern Kentucky, Greater Cincinnati &amp; Portions of Indiana
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    <!-- Phone & Fax -->
-                                    <div class="flex items-start">
-                                        <i class="fas fa-phone-alt text-brand-red mt-1.5 text-xl w-8 text-center" aria-hidden="true"></i>
-                                        <div class="ml-4">
-                                            <h3 class="text-lg font-bold">Phone &amp; Fax</h3>
-                                            <p class="text-gray-400">
-                                                Phone:
-                                                <a href="tel:+18593809413" class="hover:text-white transition-colors font-medium">
-                                                    (859) 380-9413
-                                                </a><br>
-                                                Fax: (859) 384-4550
-                                            </p>
-                                        </div>
-                                    </div>
-
-                                    <!-- Email -->
-                                    <div class="flex items-start">
-                                        <i class="fas fa-envelope text-brand-red mt-1.5 text-xl w-8 text-center" aria-hidden="true"></i>
-                                        <div class="ml-4">
-                                            <h3 class="text-lg font-bold">Email</h3>
-                                            <p class="text-gray-400 break-all">
-                                                <a href="mailto:info@rebtconstruction.com" class="hover:text-white transition-colors font-medium">
-                                                    info@rebtconstruction.com
-                                                </a>
-                                            </p>
-                                        </div>
-                                    </div>
-                                </div>
-                            </div>
-                        </div>
-
-                        <!-- Right Column: Site Assessment Form -->
-                        <div class="p-8 sm:p-10 md:p-16 bg-white">
-                            <form id="contact-form" class="space-y-5" novalidate>
-                                <!-- Full Name -->
-                                <div>
-                                    <label for="name" class="block text-sm font-semibold text-brand-slate">
-                                        Full Name <span class="text-brand-red">*</span>
-                                    </label>
-                                    <input
-                                        type="text"
-                                        id="name"
-                                        name="name"
-                                        autocomplete="name"
-                                        class="mt-1.5 block w-full rounded-lg border-gray-300 shadow-sm border p-3 focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-red-200 transition-colors"
-                                        placeholder="John Doe"
-                                        required
-                                    >
-                                </div>
-
-                                <!-- Email Address -->
-                                <div>
-                                    <label for="email" class="block text-sm font-semibold text-brand-slate">
-                                        Email Address <span class="text-brand-red">*</span>
-                                    </label>
-                                    <input
-                                        type="email"
-                                        id="email"
-                                        name="email"
-                                        autocomplete="email"
-                                        class="mt-1.5 block w-full rounded-lg border-gray-300 shadow-sm border p-3 focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-red-200 transition-colors"
-                                        placeholder="john@example.com"
-                                        required
-                                    >
-                                </div>
-
-                                <!-- Phone Number -->
-                                <div>
-                                    <label for="phone" class="block text-sm font-semibold text-brand-slate">
-                                        Phone Number <span class="text-gray-400 font-normal">(Optional)</span>
-                                    </label>
-                                    <input
-                                        type="tel"
-                                        id="phone"
-                                        name="phone"
-                                        autocomplete="tel"
-                                        class="mt-1.5 block w-full rounded-lg border-gray-300 shadow-sm border p-3 focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-red-200 transition-colors"
-                                        placeholder="(859) 555-0199"
-                                    >
-                                </div>
-
-                                <!-- Service of Interest -->
-                                <div>
-                                    <label for="service" class="block text-sm font-semibold text-brand-slate">
-                                        Service of Interest <span class="text-brand-red">*</span>
-                                    </label>
-                                    <select
-                                        id="service"
-                                        name="service"
-                                        class="mt-1.5 block w-full rounded-lg border-gray-300 shadow-sm border p-3 focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-red-200 bg-white transition-colors"
-                                        required
-                                    >
-                                        <option value="" disabled selected>Select a service</option>
-                                        <option value="Silt Fence Installation (Regular / Wire-Backed)">Silt Fence Installation (Regular / Wire-Backed)</option>
-                                        <option value="Waddle Tubes & Swale Protection">Waddle Tubes &amp; Swale Protection</option>
-                                        <option value="Storm Drain Inlet Protection & Maintenance">Storm Drain Inlet Protection &amp; Maintenance</option>
-                                        <option value="Straw Mat Installation">Straw Mat Installation</option>
-                                        <option value="Street Sweeping">Street Sweeping</option>
-                                        <option value="Rough / Final Grading & Site Stabilization">Rough / Final Grading &amp; Site Stabilization</option>
-                                        <option value="Other Site Services (Safety Fence, Washout, Cleanup, etc.)">Other Site Services (Safety Fence, Washout, Cleanup, etc.)</option>
-                                        <option value="General Site Assessment">General Site Assessment</option>
-                                    </select>
-                                </div>
-
-                                <!-- Project Details -->
-                                <div>
-                                    <label for="message" class="block text-sm font-semibold text-brand-slate">
-                                        Project Details <span class="text-brand-red">*</span>
-                                    </label>
-                                    <textarea
-                                        id="message"
-                                        name="message"
-                                        rows="4"
-                                        class="mt-1.5 block w-full rounded-lg border-gray-300 shadow-sm border p-3 focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-red-200 transition-colors"
-                                        placeholder="Tell us about your project, location, and erosion control needs..."
-                                        required
-                                    ></textarea>
-                                </div>
-
-                                <!-- Newsletter Opt-In -->
-                                <div class="flex items-start pt-1">
-                                    <input
-                                        type="checkbox"
-                                        id="contact-newsletter"
-                                        name="newsletter"
-                                        class="mt-1 h-4 w-4 rounded border-gray-300 text-brand-red focus:ring-brand-red cursor-pointer"
-                                    >
-                                    <label for="contact-newsletter" class="ml-3 text-sm text-gray-600 cursor-pointer">
-                                        Send me occasional erosion control tips, industry updates, and regulatory changes.
-                                    </label>
-                                </div>
-
-                                <!-- Submit Button -->
-                                <button
-                                    type="submit"
-                                    class="w-full bg-brand-red hover:bg-red-700 text-white font-bold py-3.5 px-4 rounded-lg shadow-md transition-colors focus:outline-none focus:ring-2 focus:ring-red-500 focus:ring-offset-2 disabled:opacity-70"
-                                >
-                                    Request a Site Assessment
-                                </button>
-
-                                <!-- Live Status Message -->
-                                <p
-                                    id="contact-status"
-                                    class="hidden text-sm font-semibold text-center"
-                                    role="status"
-                                    aria-live="polite"
-                                ></p>
-                            </form>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </section>
-    </main>
-
-    <!-- 9. Footer -->
-    <footer class="bg-brand-navy pt-16 pb-8 border-t border-brand-slate/50">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-                <!-- Brand Column -->
-                <div>
-                    <a href="#top" class="flex items-center gap-3 mb-4" aria-label="R.E.B.T. Construction, LLC home">
-                        <img
-                            src="images/rebt-logo.png"
-                            alt="R.E.B.T. Construction Logo"
-                            class="h-10 w-auto object-contain rounded"
-                            onerror="this.style.display='none'"
-                        >
-                        <div class="flex flex-col">
-                            <span class="font-extrabold text-xl tracking-tighter text-white uppercase">
-                                R.E.B.T. <span class="text-brand-red">Construction, LLC</span>
-                            </span>
-                            <span class="text-xs font-semibold tracking-wider text-brand-red uppercase mt-0.5">
-                                Erosion Control Experts
-                            </span>
-                        </div>
-                    </a>
-                    <p class="text-gray-400 text-sm leading-relaxed max-w-xs">
-                        The Tri-State's trusted erosion and sediment control specialists, helping contractors and developers protect construction sites and maintain stormwater compliance since 2004.
-                    </p>
-                </div>
-
-                <!-- Quick Links -->
-                <div>
-                    <h2 class="text-white font-bold mb-4 uppercase tracking-wider text-sm">
-                        Quick Links
-                    </h2>
-                    <ul class="space-y-2.5">
-                        <li><a href="#about" class="text-gray-400 hover:text-brand-red transition-colors text-sm">About</a></li>
-                        <li><a href="#services" class="text-gray-400 hover:text-brand-red transition-colors text-sm">Services</a></li>
-                        <li><a href="#projects" class="text-gray-400 hover:text-brand-red transition-colors text-sm">Projects</a></li>
-                        <li><a href="#values" class="text-gray-400 hover:text-brand-red transition-colors text-sm">Values</a></li>
-                        <li><a href="#newsletter" class="text-gray-400 hover:text-brand-red transition-colors text-sm">Updates</a></li>
-                        <li><a href="#contact" class="text-gray-400 hover:text-brand-red transition-colors text-sm">Request a Site Assessment</a></li>
-                    </ul>
-                </div>
-
-                <!-- Business Hours & Contact -->
-                <div>
-                    <h2 class="text-white font-bold mb-4 uppercase tracking-wider text-sm">
-                        Business Hours
-                    </h2>
-                    <ul class="space-y-2 mb-6">
-                        <li class="text-gray-400 text-sm flex justify-between gap-4">
-                            <span>Mon - Fri:</span>
-                            <span>7:00 AM - 5:00 PM</span>
-                        </li>
-                        <li class="text-gray-400 text-sm flex justify-between gap-4">
-                            <span>Saturday:</span>
-                            <span>By Appointment</span>
-                        </li>
-                        <li class="text-gray-400 text-sm flex justify-between gap-4">
-                            <span>Sunday:</span>
-                            <span>Closed</span>
-                        </li>
-                    </ul>
-                    <div class="space-y-1 text-gray-400 text-sm border-t border-brand-slate/60 pt-4">
-                        <p class="font-medium text-gray-300">Union, Kentucky</p>
-                        <p>
-                            Phone:
-                            <a href="tel:+18593809413" class="hover:text-white transition-colors">(859) 380-9413</a>
-                        </p>
-                        <p>
-                            Email:
-                            <a href="mailto:info@rebtconstruction.com" class="hover:text-white transition-colors">info@rebtconstruction.com</a>
-                        </p>
-                    </div>
-                </div>
-            </div>
-
-            <!-- Bottom Copyright Bar -->
-            <div class="border-t border-brand-slate pt-8 flex flex-col sm:flex-row justify-between items-center gap-4">
-                <p class="text-gray-500 text-sm text-center sm:text-left">
-                    &copy; <span id="year"></span> R.E.B.T. Construction, LLC. All rights reserved.
-                </p>
-                <p class="text-gray-500 text-xs text-center sm:text-right">
-                    Serving Northern Kentucky, Greater Cincinnati &amp; Portions of Indiana
-                </p>
-            </div>
+    <!-- Products Coming Soon Section -->
+    <section id="products" class="py-20 bg-white border-t border-gray-200">
+      <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-brand-black text-white rounded-2xl p-10 sm:p-14 text-center shadow-xl border border-brand-dark relative overflow-hidden">
+          <div class="inline-flex items-center px-3.5 py-1 rounded-full bg-brand-red/20 border border-brand-red/40 text-brand-red text-xs font-bold uppercase tracking-widest mb-5">
+            Products Coming Soon
+          </div>
+          <h2 class="text-3xl sm:text-4xl font-extrabold mb-4">
+            Erosion Control Products — Launching Soon
+          </h2>
+          <p class="text-gray-300 max-w-2xl mx-auto leading-relaxed mb-8">
+            We are expanding R.E.B.T. Construction to offer field-tested erosion and stormwater control products directly to contractors and builders. Details and ordering information will be announced here soon.
+          </p>
+          <a href="#newsletter" class="inline-flex items-center justify-center bg-brand-red hover:bg-brand-redDark text-white font-bold px-7 py-3.5 rounded-md transition-colors">
+            <i class="fas fa-bell mr-2" aria-hidden="true"></i>
+            Get Notified When Products Launch
+          </a>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <!-- Interactive & Live Supabase Scripts -->
-    <script>
-        // 1. Dynamic Footer Copyright Year
-        const yearElement = document.getElementById('year');
-        if (yearElement) {
-            yearElement.textContent = new Date().getFullYear();
+    <!-- Core Values Section -->
+    <section id="values" class="py-20 bg-brand-black text-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-16">
+          <h2 class="text-brand-red font-bold tracking-wider uppercase text-sm mb-2">Our Foundation</h2>
+          <h3 class="text-3xl md:text-4xl font-extrabold mb-4">Values That Build Trust</h3>
+          <p class="text-gray-400 max-w-2xl mx-auto">
+            Our culture is rooted in principles that ensure every project is completed with honor, accountability, and excellence.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+          <!-- Value 1 -->
+          <article class="bg-brand-charcoal border border-brand-dark rounded-xl p-7">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-brand-black border border-brand-dark mb-5">
+              <i class="fas fa-shield-alt text-xl text-brand-red" aria-hidden="true"></i>
+            </div>
+            <h4 class="text-xl font-bold mb-3">Integrity</h4>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              We do what is right, not what is easy. Honest pricing, transparent communication, and standing firmly behind our work.
+            </p>
+          </article>
+
+          <!-- Value 2 -->
+          <article class="bg-brand-charcoal border border-brand-dark rounded-xl p-7">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-brand-black border border-brand-dark mb-5">
+              <i class="fas fa-hands-helping text-xl text-brand-red" aria-hidden="true"></i>
+            </div>
+            <h4 class="text-xl font-bold mb-3">Service</h4>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              We view our work as a service to our community—protecting local waterways, neighborhoods, and the builders who count on us.
+            </p>
+          </article>
+
+          <!-- Value 3 -->
+          <article class="bg-brand-charcoal border border-brand-dark rounded-xl p-7">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-brand-black border border-brand-dark mb-5">
+              <i class="fas fa-hammer text-xl text-brand-red" aria-hidden="true"></i>
+            </div>
+            <h4 class="text-xl font-bold mb-3">Quality Craftsmanship</h4>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              No shortcuts. We take pride in attention to detail and proven best practices so barriers hold up when weather hits.
+            </p>
+          </article>
+
+          <!-- Value 4 -->
+          <article class="bg-brand-charcoal border border-brand-dark rounded-xl p-7">
+            <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-brand-black border border-brand-dark mb-5">
+              <i class="fas fa-cross text-xl text-brand-red" aria-hidden="true"></i>
+            </div>
+            <h4 class="text-xl font-bold mb-3">Faith-Based</h4>
+            <p class="text-gray-400 text-sm leading-relaxed">
+              Our faith shapes our purpose and ethical standards, guiding how we treat every customer, crew member, and partner.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Stay Informed (Email-Only Newsletter) -->
+    <section id="newsletter" class="py-16 bg-brand-light border-b border-gray-200">
+      <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+        <h2 class="text-brand-red font-bold tracking-wider uppercase text-sm mb-2">Stay Informed</h2>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-brand-black mb-3">
+          Erosion Control Tips, Policy Updates &amp; Product Launches
+        </h3>
+        <p class="text-gray-600 mb-8">
+          Join our email list for occasional stormwater compliance reminders, regional policy updates, and early notice when new R.E.B.T. products launch. No account required.
+        </p>
+
+        <form id="newsletter-form" class="max-w-xl mx-auto">
+          <div class="flex flex-col sm:flex-row gap-3">
+            <label for="newsletter-email" class="sr-only">Email address</label>
+            <input
+              type="email"
+              id="newsletter-email"
+              name="email"
+              autocomplete="email"
+              placeholder="Enter your email address"
+              class="flex-1 border border-gray-300 bg-white rounded-md px-4 py-3 text-brand-black focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-red-200"
+              required
+            >
+            <button
+              id="newsletter-submit-btn"
+              type="submit"
+              class="bg-brand-red hover:bg-brand-redDark text-white font-bold px-7 py-3 rounded-md transition-colors"
+            >
+              Subscribe
+            </button>
+          </div>
+          <p id="newsletter-status" class="hidden text-sm font-semibold mt-3" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- Contact / Request a Site Assessment Section -->
+    <section id="contact" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="bg-brand-black rounded-2xl shadow-2xl overflow-hidden border border-brand-dark">
+          <div class="grid grid-cols-1 lg:grid-cols-2">
+            <!-- Contact Details -->
+            <div class="p-8 sm:p-12 md:p-16 bg-brand-black text-white">
+              <h2 class="text-3xl font-extrabold mb-4">Let's Protect Your Project.</h2>
+              <p class="text-gray-400 mb-10 leading-relaxed">
+                Need reliable erosion control, inlet protection, or site grading on your next job? Reach out today to request a site assessment or quote.
+              </p>
+
+              <div class="space-y-6">
+                <div class="flex items-start">
+                  <i class="fas fa-map-marker-alt text-brand-red mt-1 text-xl w-8 text-center" aria-hidden="true"></i>
+                  <div class="ml-3">
+                    <h3 class="text-base font-bold text-white">Service Area</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                      Based in Union, Kentucky<br>
+                      Serving Northern Kentucky, the Ohio Valley, Greater Cincinnati &amp; portions of Indiana
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start">
+                  <i class="fas fa-phone-alt text-brand-red mt-1 text-xl w-8 text-center" aria-hidden="true"></i>
+                  <div class="ml-3">
+                    <h3 class="text-base font-bold text-white">Phone &amp; Fax</h3>
+                    <p class="text-gray-400 text-sm">
+                      Phone: <a href="tel:+18593809413" class="hover:text-white transition-colors">(859) 380-9413</a><br>
+                      Fax: (859) 384-4550
+                    </p>
+                  </div>
+                </div>
+
+                <div class="flex items-start">
+                  <i class="fas fa-envelope text-brand-red mt-1 text-xl w-8 text-center" aria-hidden="true"></i>
+                  <div class="ml-3">
+                    <h3 class="text-base font-bold text-white">Email</h3>
+                    <p class="text-gray-400 text-sm break-all">
+                      <a href="mailto:info@rebtconstruction.com" class="hover:text-white transition-colors">info@rebtconstruction.com</a>
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Assessment Form -->
+            <div class="p-8 sm:p-12 md:p-16 bg-white">
+              <form id="contact-form" class="space-y-5">
+                <div>
+                  <label for="full_name" class="block text-sm font-semibold text-brand-black">Full Name</label>
+                  <input type="text" id="full_name" name="full_name" class="mt-1 block w-full rounded-md border border-gray-300 p-3 text-brand-black focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-red-200" placeholder="Your name" required>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                  <div>
+                    <label for="email" class="block text-sm font-semibold text-brand-black">Email Address</label>
+                    <input type="email" id="email" name="email" class="mt-1 block w-full rounded-md border border-gray-300 p-3 text-brand-black focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-red-200" placeholder="you@company.com" required>
+                  </div>
+                  <div>
+                    <label for="phone" class="block text-sm font-semibold text-brand-black">Phone Number</label>
+                    <input type="tel" id="phone" name="phone" class="mt-1 block w-full rounded-md border border-gray-300 p-3 text-brand-black focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-red-200" placeholder="(859) 000-0000">
+                  </div>
+                </div>
+
+                <div>
+                  <label for="service_of_interest" class="block text-sm font-semibold text-brand-black">Service of Interest</label>
+                  <select id="service_of_interest" name="service_of_interest" class="mt-1 block w-full rounded-md border border-gray-300 p-3 bg-white text-brand-black focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-red-200" required>
+                    <option value="" disabled selected>Select a service</option>
+                    <option value="Silt Fence (Regular / Wire-Backed)">Silt Fence (Regular / Wire-Backed)</option>
+                    <option value="Waddle Tubes (Straw / Compost)">Waddle Tubes (Straw / Compost)</option>
+                    <option value="Swale Protection (Straw Bales / Rock)">Swale Protection (Straw Bales / Rock)</option>
+                    <option value="Straw Mat Installation">Straw Mat Installation</option>
+                    <option value="Storm Drain Inlet Protection">Storm Drain Inlet Protection</option>
+                    <option value="Street Sweeping">Street Sweeping</option>
+                    <option value="Rough / Final Grading">Rough / Final Grading</option>
+                    <option value="Other Site Services">Other Site Services (Safety Fence, Cleanup, Washout, Driveway, Piers, Conductor Line)</option>
+                  </select>
+                </div>
+
+                <div>
+                  <label for="project_details" class="block text-sm font-semibold text-brand-black">Project Details</label>
+                  <textarea id="project_details" name="project_details" rows="4" class="mt-1 block w-full rounded-md border border-gray-300 p-3 text-brand-black focus:outline-none focus:border-brand-red focus:ring-2 focus:ring-red-200" placeholder="Tell us about your site location, timeline, and erosion control needs..." required></textarea>
+                </div>
+
+                <div class="flex items-start">
+                  <input id="newsletter_opt_in" name="newsletter_opt_in" type="checkbox" class="h-4 w-4 mt-1 rounded border-gray-300 text-brand-red focus:ring-brand-red">
+                  <label for="newsletter_opt_in" class="ml-3 text-sm text-gray-600">
+                    Send me occasional erosion control tips, policy updates, and new product announcements.
+                  </label>
+                </div>
+
+                <button id="contact-submit-btn" type="submit" class="w-full bg-brand-red hover:bg-brand-redDark text-white font-bold py-3.5 px-4 rounded-md shadow-md transition-colors">
+                  Request a Site Assessment
+                </button>
+
+                <p id="contact-status" class="hidden text-sm font-semibold text-center" role="status" aria-live="polite"></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-brand-black pt-16 pb-8 border-t border-brand-dark text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
+        <!-- Brand Column -->
+        <div>
+          <a href="#top" class="flex flex-col mb-4">
+            <span class="font-extrabold text-2xl tracking-tight text-white uppercase">
+              R.E.B.T. <span class="text-brand-red">Construction, LLC</span>
+            </span>
+            <span class="text-xs font-semibold tracking-wider text-brand-red uppercase mt-1">
+              The Tri-State's Erosion Control Experts
+            </span>
+          </a>
+          <p class="text-gray-400 text-sm max-w-xs leading-relaxed">
+            Family-owned erosion and sediment control specialists based in Union, Kentucky since 2004.
+          </p>
+        </div>
+
+        <!-- Quick Links -->
+        <div>
+          <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-sm">Quick Links</h4>
+          <ul class="space-y-2 text-sm">
+            <li><a href="#about" class="text-gray-400 hover:text-brand-red transition-colors">About Us</a></li>
+            <li><a href="#services" class="text-gray-400 hover:text-brand-red transition-colors">Services</a></li>
+            <li><a href="#products" class="text-gray-400 hover:text-brand-red transition-colors">Products Coming Soon</a></li>
+            <li><a href="#values" class="text-gray-400 hover:text-brand-red transition-colors">Core Values</a></li>
+            <li><a href="#contact" class="text-gray-400 hover:text-brand-red transition-colors">Request a Site Assessment</a></li>
+          </ul>
+        </div>
+
+        <!-- Business Hours -->
+        <div>
+          <h4 class="text-white font-bold mb-4 uppercase tracking-wider text-sm">Business Hours</h4>
+          <ul class="space-y-2 text-sm text-gray-400">
+            <li class="flex justify-between gap-4"><span>Mon - Fri:</span><span>7:00 AM - 5:00 PM</span></li>
+            <li class="flex justify-between gap-4"><span>Saturday:</span><span>By Appointment</span></li>
+            <li class="flex justify-between gap-4"><span>Sunday:</span><span>Closed</span></li>
+          </ul>
+          <p class="text-gray-400 text-sm mt-5">
+            Union, Kentucky &bull; <a href="tel:+18593809413" class="hover:text-white">(859) 380-9413</a>
+          </p>
+        </div>
+      </div>
+
+      <div class="border-t border-brand-dark pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-500">
+        <p class="mb-3 md:mb-0">&copy; <span id="year"></span> R.E.B.T. Construction, LLC. All rights reserved.</p>
+        <p>Northern Kentucky &bull; Ohio Valley &bull; Greater Cincinnati &bull; Indiana</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Interactive & Supabase Integration Script -->
+  <script>
+    // 1. Footer Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // 2. Shrinking Sticky Header on Scroll
+    const siteHeader = document.getElementById('site-header');
+    window.addEventListener('scroll', () => {
+      if (window.scrollY > 24) {
+        siteHeader.classList.add('header-scrolled');
+      } else {
+        siteHeader.classList.remove('header-scrolled');
+      }
+    });
+
+    // 3. Mobile Menu Toggle
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn.addEventListener('click', () => {
+      const isHidden = mobileMenu.classList.toggle('hidden');
+      mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+    });
+    mobileMenu.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => {
+        mobileMenu.classList.add('hidden');
+        mobileMenuBtn.setAttribute('aria-expanded', 'false');
+      });
+    });
+
+    // 4. Supabase Client Setup
+    const SUPABASE_URL = 'https://lfedticwaxfyweedglci.supabase.co';
+    const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxmZWR0aWN3YXhmeXdlZWRnbGNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMzMzE2NDUsImV4cCI6MjEwODkwNzY0NX0.5TGnN7f7vkeQiT21i4KhXp32YBwX-JW_coxpiLpv0aI';
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    // 5. Newsletter Form Handler
+    const newsletterForm = document.getElementById('newsletter-form');
+    const newsletterStatus = document.getElementById('newsletter-status');
+    const newsletterBtn = document.getElementById('newsletter-submit-btn');
+
+    newsletterForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const email = document.getElementById('newsletter-email').value.trim().toLowerCase();
+      if (!email) return;
+
+      newsletterBtn.disabled = true;
+      newsletterBtn.textContent = 'Subscribing...';
+      newsletterStatus.className = 'hidden';
+
+      const { error } = await supabaseClient
+        .from('newsletter_subscribers')
+        .insert([{ email }]);
+
+      newsletterBtn.disabled = false;
+      newsletterBtn.textContent = 'Subscribe';
+
+      if (error) {
+        if (error.code === '23505') {
+          newsletterStatus.textContent = 'You are already subscribed to R.E.B.T. updates!';
+          newsletterStatus.className = 'text-sm font-semibold text-green-700 mt-3';
+        } else {
+          newsletterStatus.textContent = 'Something went wrong. Please try again or email info@rebtconstruction.com.';
+          newsletterStatus.className = 'text-sm font-semibold text-brand-red mt-3';
         }
+      } else {
+        newsletterStatus.textContent = 'Thanks for subscribing! We will keep you updated.';
+        newsletterStatus.className = 'text-sm font-semibold text-green-700 mt-3';
+        newsletterForm.reset();
+      }
+    });
 
-        // 2. Mobile Navigation Toggle
-        const mobileMenuButton = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        if (mobileMenuButton && mobileMenu) {
-            mobileMenuButton.addEventListener('click', () => {
-                const isHidden = mobileMenu.classList.toggle('hidden');
-                mobileMenuButton.setAttribute('aria-expanded', String(!isHidden));
-                const icon = mobileMenuButton.querySelector('i');
-                if (icon) {
-                    icon.classList.toggle('fa-bars', isHidden);
-                    icon.classList.toggle('fa-times', !isHidden);
-                }
-            });
+    // 6. Request a Site Assessment Form Handler
+    const contactForm = document.getElementById('contact-form');
+    const contactStatus = document.getElementById('contact-status');
+    const contactBtn = document.getElementById('contact-submit-btn');
 
-            mobileMenu.querySelectorAll('a').forEach((link) => {
-                link.addEventListener('click', () => {
-                    mobileMenu.classList.add('hidden');
-                    mobileMenuButton.setAttribute('aria-expanded', 'false');
-                    const icon = mobileMenuButton.querySelector('i');
-                    if (icon) {
-                        icon.classList.add('fa-bars');
-                        icon.classList.remove('fa-times');
-                    }
-                });
-            });
-        }
+    contactForm.addEventListener('submit', async (e) => {
+      e.preventDefault();
 
-        // 3. Shrinking Sticky Header on Scroll
-        const siteHeader = document.getElementById('site-header');
-        function handleHeaderScroll() {
-            if (!siteHeader) return;
-            if (window.scrollY > 40) {
-                siteHeader.classList.add('header-scrolled', 'shadow-md');
-            } else {
-                siteHeader.classList.remove('header-scrolled', 'shadow-md');
-            }
-        }
-        handleHeaderScroll();
-        window.addEventListener('scroll', handleHeaderScroll, { passive: true });
+      const full_name = document.getElementById('full_name').value.trim();
+      const email = document.getElementById('email').value.trim().toLowerCase();
+      const phone = document.getElementById('phone').value.trim();
+      const service_of_interest = document.getElementById('service_of_interest').value;
+      const project_details = document.getElementById('project_details').value.trim();
+      const newsletter_opt_in = document.getElementById('newsletter_opt_in').checked;
 
-        // 4. Initialize Live Supabase Client
-        const SUPABASE_URL = 'https://lfedticwaxfyweedglci.supabase.co';
-        const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_5w03GvRqqr_nwOv1D3XcDg_jiD7KX6f';
-        let supabaseClient = null;
-        try {
-            if (window.supabase && typeof window.supabase.createClient === 'function') {
-                supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
-            }
-        } catch (err) {
-            console.error('Supabase initialization error:', err);
-        }
+      contactBtn.disabled = true;
+      contactBtn.textContent = 'Submitting...';
+      contactStatus.className = 'hidden';
 
-        // Helper to display form status messages cleanly
-        function showStatus(el, message, isSuccess) {
-            el.textContent = message;
-            el.classList.remove('hidden', 'text-green-700', 'text-red-600');
-            el.classList.add(isSuccess ? 'text-green-700' : 'text-red-600');
-        }
+      const { error } = await supabaseClient
+        .from('site_assessments')
+        .insert([{
+          full_name,
+          email,
+          phone,
+          service_of_interest,
+          project_details,
+          newsletter_opt_in
+        }]);
 
-        // 5. Newsletter Form Handler -> newsletter_subscribers
-        const newsletterForm = document.getElementById('newsletter-form');
-        const newsletterStatus = document.getElementById('newsletter-status');
-        if (newsletterForm && newsletterStatus) {
-            newsletterForm.addEventListener('submit', async (event) => {
-                event.preventDefault();
+      if (!error && newsletter_opt_in) {
+        await supabaseClient
+          .from('newsletter_subscribers')
+          .insert([{ email }]);
+      }
 
-                const emailInput = document.getElementById('newsletter-email');
-                const submitBtn = newsletterForm.querySelector('button[type="submit"]');
-                const email = emailInput ? emailInput.value.trim() : '';
+      contactBtn.disabled = false;
+      contactBtn.textContent = 'Request a Site Assessment';
 
-                if (!email || !emailInput.checkValidity()) {
-                    showStatus(newsletterStatus, 'Please enter a valid email address.', false);
-                    return;
-                }
-
-                if (!supabaseClient) {
-                    showStatus(newsletterStatus, 'Unable to connect right now. Please try again later.', false);
-                    return;
-                }
-
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'Subscribing...';
-
-                try {
-                    const { error } = await supabaseClient
-                        .from('newsletter_subscribers')
-                        .insert([{ email }]);
-
-                    if (error) {
-                        if (error.code === '23505') {
-                            showStatus(newsletterStatus, "You're already subscribed to R.E.B.T. updates!", true);
-                            newsletterForm.reset();
-                        } else {
-                            throw error;
-                        }
-                    } else {
-                        showStatus(newsletterStatus, 'Thank you! You are now subscribed to R.E.B.T. erosion control updates.', true);
-                        newsletterForm.reset();
-                    }
-                } catch (err) {
-                    console.error('Newsletter signup error:', err);
-                    showStatus(newsletterStatus, 'Something went wrong. Please try again or email info@rebtconstruction.com.', false);
-                } finally {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'Subscribe';
-                }
-            });
-        }
-
-        // 6. Contact / Site Assessment Form Handler -> site_assessments (+ optional newsletter_subscribers)
-        const contactForm = document.getElementById('contact-form');
-        const contactStatus = document.getElementById('contact-status');
-        if (contactForm && contactStatus) {
-            contactForm.addEventListener('submit', async (event) => {
-                event.preventDefault();
-
-                const nameInput = document.getElementById('name');
-                const emailInput = document.getElementById('email');
-                const phoneInput = document.getElementById('phone');
-                const serviceInput = document.getElementById('service');
-                const messageInput = document.getElementById('message');
-                const newsletterCheckbox = document.getElementById('contact-newsletter');
-                const submitBtn = contactForm.querySelector('button[type="submit"]');
-
-                if (!contactForm.checkValidity()) {
-                    showStatus(contactStatus, 'Please complete all required fields before submitting.', false);
-                    contactForm.reportValidity();
-                    return;
-                }
-
-                if (!supabaseClient) {
-                    showStatus(contactStatus, 'Unable to connect right now. Please call (859) 380-9413 or email info@rebtconstruction.com.', false);
-                    return;
-                }
-
-                const full_name = nameInput.value.trim();
-                const email = emailInput.value.trim();
-                const phone = phoneInput.value.trim() || null;
-                const service_of_interest = serviceInput.value;
-                const project_details = messageInput.value.trim();
-                const newsletter_opt_in = Boolean(newsletterCheckbox.checked);
-
-                submitBtn.disabled = true;
-                submitBtn.textContent = 'Sending...';
-
-                try {
-                    const { error } = await supabaseClient
-                        .from('site_assessments')
-                        .insert([{
-                            full_name,
-                            email,
-                            phone,
-                            service_of_interest,
-                            project_details,
-                            newsletter_opt_in
-                        }]);
-
-                    if (error) {
-                        throw error;
-                    }
-
-                    // If opted into newsletter, also add to newsletter_subscribers (ignore duplicate 23505)
-                    if (newsletter_opt_in) {
-                        const { error: subError } = await supabaseClient
-                            .from('newsletter_subscribers')
-                            .insert([{ email }]);
-                        if (subError && subError.code !== '23505') {
-                            console.warn('Secondary newsletter opt-in error:', subError);
-                        }
-                    }
-
-                    showStatus(contactStatus, 'Thank you! Your site assessment request has been received. Our team will follow up shortly.', true);
-                    contactForm.reset();
-                } catch (err) {
-                    console.error('Site assessment submission error:', err);
-                    showStatus(contactStatus, 'Unable to send your request right now. Please call (859) 380-9413 or email info@rebtconstruction.com.', false);
-                } finally {
-                    submitBtn.disabled = false;
-                    submitBtn.textContent = 'Request a Site Assessment';
-                }
-            });
-        }
-    </script>
+      if (error) {
+        contactStatus.textContent = 'Unable to send right now. Please call (859) 380-9413 or email info@rebtconstruction.com.';
+        contactStatus.className = 'text-sm font-semibold text-center text-brand-red';
+      } else {
+        contactStatus.textContent = 'Thank you! Your site assessment request has been received.';
+        contactStatus.className = 'text-sm font-semibold text-center text-green-700';
+        contactForm.reset();
+      }
+    });
+  </script>
 </body>
 </html>
