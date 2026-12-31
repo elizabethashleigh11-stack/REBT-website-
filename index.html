@@ -37,11 +37,10 @@
     .hero-bg {
       background-color: #0A0A0A;
       background-image:
-        radial-gradient(circle at 80% 20%, rgba(220, 38, 38, 0.16), transparent 45%),
-        linear-gradient(to bottom, rgba(10, 10, 10, 0.92), rgba(23, 23, 23, 0.98)),
-        linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-        linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-      background-size: 100% 100%, 100% 100%, 40px 40px, 40px 40px;
+        linear-gradient(to right, rgba(10, 10, 10, 0.90) 0%, rgba(10, 10, 10, 0.72) 55%, rgba(10, 10, 10, 0.55) 100%),
+        url('images/hero-image.jpg');
+      background-size: cover;
+      background-position: center;
     }
 
     #site-header .header-inner {
@@ -51,6 +50,10 @@
     #site-header.header-scrolled .header-inner {
       height: 4rem;
     }
+
+    #site-header.header-scrolled .header-logo {
+      height: 2.75rem;
+    }
   </style>
 </head>
 <body id="top" class="font-sans text-brand-charcoal bg-brand-light antialiased selection:bg-brand-red selection:text-white">
@@ -59,20 +62,29 @@
   <header id="site-header" class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200 z-50 transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="header-inner flex justify-between items-center h-20">
-        <!-- Typographic Brand Logo -->
-        <a href="#top" class="flex flex-col" aria-label="R.E.B.T. Construction, LLC Home">
-          <span class="font-extrabold text-xl sm:text-2xl tracking-tight text-brand-black uppercase leading-none">
-            R.E.B.T. <span class="text-brand-red">Construction</span>
-          </span>
-          <span class="text-[10px] sm:text-xs font-semibold tracking-widest text-gray-600 uppercase mt-1">
-            Est. 2004 &bull; Erosion Control Experts
-          </span>
+        <!-- Brand Logo (with typographic fallback if image is not yet uploaded) -->
+        <a href="#top" class="flex items-center gap-3" aria-label="R.E.B.T. Construction, LLC Home">
+          <img
+            src="images/rebt-logo.png"
+            alt="R.E.B.T. Construction, LLC Logo"
+            class="header-logo h-12 sm:h-14 w-auto object-contain transition-all duration-300"
+            onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');"
+          >
+          <div id="header-logo-fallback" class="hidden flex flex-col">
+            <span class="font-extrabold text-xl sm:text-2xl tracking-tight text-brand-black uppercase leading-none">
+              R.E.B.T. <span class="text-brand-red">Construction</span>
+            </span>
+            <span class="text-[10px] sm:text-xs font-semibold tracking-widest text-gray-600 uppercase mt-1">
+              Est. 2004 &bull; Erosion Control Experts
+            </span>
+          </div>
         </a>
 
         <!-- Desktop Navigation -->
         <nav class="hidden lg:flex items-center space-x-6" aria-label="Main navigation">
           <a href="#about" class="text-brand-charcoal hover:text-brand-red text-sm font-semibold transition-colors">About Us</a>
           <a href="#services" class="text-brand-charcoal hover:text-brand-red text-sm font-semibold transition-colors">Services</a>
+          <a href="#gallery" class="text-brand-charcoal hover:text-brand-red text-sm font-semibold transition-colors">Projects</a>
           <a href="#products" class="text-brand-charcoal hover:text-brand-red text-sm font-semibold transition-colors inline-flex items-center gap-1.5">
             Products
             <span class="text-[10px] font-bold uppercase tracking-wider bg-brand-red/10 text-brand-red px-2 py-0.5 rounded-full">Soon</span>
@@ -96,9 +108,8 @@
       <div class="px-4 pt-3 pb-6 space-y-1">
         <a href="#about" class="block px-3 py-3 text-base font-semibold text-brand-charcoal hover:bg-gray-100 hover:text-brand-red rounded-md">About Us</a>
         <a href="#services" class="block px-3 py-3 text-base font-semibold text-brand-charcoal hover:bg-gray-100 hover:text-brand-red rounded-md">Services</a>
-        <a href="#products" class="block px-3 py-3 text-base font-semibold text-brand-charcoal hover:bg-gray-100 hover:text-brand-red rounded-md">
-          Products Coming Soon
-        </a>
+        <a href="#gallery" class="block px-3 py-3 text-base font-semibold text-brand-charcoal hover:bg-gray-100 hover:text-brand-red rounded-md">Projects &amp; Field Gallery</a>
+        <a href="#products" class="block px-3 py-3 text-base font-semibold text-brand-charcoal hover:bg-gray-100 hover:text-brand-red rounded-md">Products Coming Soon</a>
         <a href="#values" class="block px-3 py-3 text-base font-semibold text-brand-charcoal hover:bg-gray-100 hover:text-brand-red rounded-md">Core Values</a>
         <a href="#newsletter" class="block px-3 py-3 text-base font-semibold text-brand-charcoal hover:bg-gray-100 hover:text-brand-red rounded-md">Industry Updates</a>
         <a href="#contact" class="block mt-3 text-center bg-brand-red hover:bg-brand-redDark text-white px-4 py-3 rounded-md text-base font-bold">
@@ -113,19 +124,19 @@
     <section class="hero-bg pt-36 pb-24 sm:pt-44 sm:pb-32 text-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="max-w-3xl">
-          <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 mb-6">
+          <div class="inline-flex items-center px-3.5 py-1.5 rounded-full bg-black/50 backdrop-blur-sm border border-white/20 mb-6">
             <span class="flex h-2 w-2 rounded-full bg-brand-red mr-2.5 animate-pulse" aria-hidden="true"></span>
             <span class="text-xs sm:text-sm font-semibold text-gray-200 uppercase tracking-wider">
               Serving Builders &amp; Developers Since 2004
             </span>
           </div>
 
-          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6">
+          <h1 class="text-4xl sm:text-5xl md:text-6xl font-extrabold tracking-tight leading-tight mb-6 drop-shadow">
             The Tri-State's
             <span class="block text-brand-red">Erosion Control Experts</span>
           </h1>
 
-          <p class="text-lg sm:text-xl text-gray-300 leading-relaxed mb-10 max-w-2xl">
+          <p class="text-lg sm:text-xl text-gray-200 leading-relaxed mb-10 max-w-2xl">
             Family-owned erosion and sediment control specialists helping contractors, homebuilders, and developers stay compliant across Northern Kentucky, the Ohio Valley, Greater Cincinnati, and portions of Indiana.
           </p>
 
@@ -133,20 +144,20 @@
             <a href="#contact" class="bg-brand-red hover:bg-brand-redDark text-white px-8 py-4 rounded-md font-bold text-lg text-center shadow-lg shadow-red-600/20 transition-all">
               Request a Site Assessment
             </a>
-            <a href="#services" class="bg-transparent border-2 border-white/80 hover:bg-white hover:text-brand-black text-white px-8 py-4 rounded-md font-bold text-lg text-center transition-all">
-              Explore Our Services
+            <a href="#gallery" class="bg-black/40 backdrop-blur-sm border-2 border-white/80 hover:bg-white hover:text-brand-black text-white px-8 py-4 rounded-md font-bold text-lg text-center transition-all">
+              View Field Work
             </a>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- About Section (No Photo Placeholders — Clean Highlights Card) -->
+    <!-- About Section -->
     <section id="about" class="py-20 bg-white">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
           <!-- Story Text -->
-          <div class="lg:col-span-7">
+          <div class="lg:col-span-6">
             <h2 class="text-brand-red font-bold tracking-wider uppercase text-sm mb-2">Our Story</h2>
             <h3 class="text-3xl md:text-4xl font-extrabold text-brand-black mb-6">
               Built on Family, Grounded in Faith.
@@ -174,32 +185,33 @@
             </ul>
           </div>
 
-          <!-- Brand Highlights Panel -->
-          <div class="lg:col-span-5">
-            <div class="bg-brand-black text-white rounded-2xl p-8 sm:p-10 shadow-xl border-t-4 border-brand-red">
-              <p class="text-xs font-bold uppercase tracking-widest text-brand-red mb-6">R.E.B.T. At a Glance</p>
-              <div class="grid grid-cols-2 gap-6">
-                <div class="border-l-2 border-brand-red pl-4">
-                  <p class="text-3xl sm:text-4xl font-extrabold text-white">20+</p>
-                  <p class="text-xs sm:text-sm text-gray-400 mt-1">Years in Business</p>
-                </div>
-                <div class="border-l-2 border-brand-red pl-4">
-                  <p class="text-3xl sm:text-4xl font-extrabold text-white">2004</p>
-                  <p class="text-xs sm:text-sm text-gray-400 mt-1">Year Founded</p>
-                </div>
-                <div class="border-l-2 border-brand-red pl-4">
-                  <p class="text-3xl sm:text-4xl font-extrabold text-white">3 States</p>
-                  <p class="text-xs sm:text-sm text-gray-400 mt-1">KY, OH &amp; IN Coverage</p>
-                </div>
-                <div class="border-l-2 border-brand-red pl-4">
-                  <p class="text-3xl sm:text-4xl font-extrabold text-white">100%</p>
-                  <p class="text-xs sm:text-sm text-gray-400 mt-1">Family-Owned</p>
-                </div>
+          <!-- Team / Truck Photo & Stats -->
+          <div class="lg:col-span-6">
+            <div class="relative">
+              <img
+                src="images/about-crew.jpg"
+                alt="R.E.B.T. Construction red dump truck and family team member"
+                class="w-full h-[380px] sm:h-[420px] object-cover rounded-2xl shadow-xl border border-gray-200"
+              >
+              <div class="absolute -bottom-5 -left-3 sm:-left-5 bg-brand-red text-white px-6 py-4 rounded-xl shadow-lg">
+                <p class="text-3xl font-extrabold leading-none">20+</p>
+                <p class="text-xs font-bold uppercase tracking-wider mt-1">Years in Business</p>
               </div>
-              <div class="mt-8 pt-6 border-t border-white/10">
-                <p class="text-sm text-gray-300 leading-relaxed">
-                  Based in <strong class="text-white">Union, Kentucky</strong>, serving Northern Kentucky, the Ohio Valley, Greater Cincinnati, and portions of Indiana.
-                </p>
+            </div>
+
+            <!-- Compact Stats Strip -->
+            <div class="mt-10 bg-brand-black text-white rounded-xl p-6 grid grid-cols-3 gap-4 text-center border-t-4 border-brand-red shadow-md">
+              <div>
+                <p class="text-xl sm:text-2xl font-extrabold text-white">2004</p>
+                <p class="text-xs text-gray-400 mt-0.5">Year Founded</p>
+              </div>
+              <div class="border-x border-white/10 px-2">
+                <p class="text-xl sm:text-2xl font-extrabold text-white">3 States</p>
+                <p class="text-xs text-gray-400 mt-0.5">KY, OH &amp; IN</p>
+              </div>
+              <div>
+                <p class="text-xl sm:text-2xl font-extrabold text-white">100%</p>
+                <p class="text-xs text-gray-400 mt-0.5">Family-Owned</p>
               </div>
             </div>
           </div>
@@ -313,8 +325,120 @@
       </div>
     </section>
 
+    <!-- Field Work & Projects Gallery Section -->
+    <section id="gallery" class="py-20 bg-white border-t border-gray-200">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center mb-14">
+          <h2 class="text-brand-red font-bold tracking-wider uppercase text-sm mb-2">On The Job</h2>
+          <h3 class="text-3xl md:text-4xl font-extrabold text-brand-black mb-4">
+            Real Field Work Across the Tri-State
+          </h3>
+          <p class="text-gray-600 max-w-2xl mx-auto">
+            From perimeter silt fence and curb-line waddle tubes to storm drain inlet protection and concrete washout pits, every installation is built to hold up and pass inspection.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+          <!-- Photo 1: Curb / Perimeter Showcase -->
+          <figure class="group bg-brand-light rounded-xl overflow-hidden shadow-md border border-gray-200 flex flex-col">
+            <div class="overflow-hidden aspect-[4/3] bg-brand-black">
+              <img
+                src="images/before-curb.jpg"
+                alt="Curb-line waddle tubes, inlet protection, and hillside silt fence along paved subdivision road"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="p-5 flex-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-red">Perimeter Control</span>
+              <h4 class="text-lg font-extrabold text-brand-black mt-1">Curb-Line Waddles &amp; Silt Fence</h4>
+              <p class="text-gray-600 text-sm mt-1.5 leading-relaxed">
+                Layered curb-line waddle tubes, inlet protection, and hillside silt fencing protecting paved subdivision roadways.
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Photo 2: Inlet Protection -->
+          <figure class="group bg-brand-light rounded-xl overflow-hidden shadow-md border border-gray-200 flex flex-col">
+            <div class="overflow-hidden aspect-[4/3] bg-brand-black">
+              <img
+                src="images/after-inlet.jpg"
+                alt="Close-up of geotextile fabric and filter sock installed over a double storm drain catch basin"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="p-5 flex-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-red">Stormwater Compliance</span>
+              <h4 class="text-lg font-extrabold text-brand-black mt-1">Storm Drain Inlet Protection</h4>
+              <p class="text-gray-600 text-sm mt-1.5 leading-relaxed">
+                Double catch basin protected with geotextile fabric and perimeter filter sock to block sediment runoff.
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Photo 3: Waterway / Site Compliance -->
+          <figure class="group bg-brand-light rounded-xl overflow-hidden shadow-md border border-gray-200 flex flex-col">
+            <div class="overflow-hidden aspect-[4/3] bg-brand-black">
+              <img
+                src="images/fleet.jpg"
+                alt="Trenched silt fence installed along a retention pond beside an active residential build"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="p-5 flex-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-red">Waterway Protection</span>
+              <h4 class="text-lg font-extrabold text-brand-black mt-1">Retention Pond Compliance</h4>
+              <p class="text-gray-600 text-sm mt-1.5 leading-relaxed">
+                Continuous trenched silt fence shielding local retention ponds and waterways beside active residential lots.
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Photo 4: Staked Waddle Tubes & Silt Fence -->
+          <figure class="group bg-brand-light rounded-xl overflow-hidden shadow-md border border-gray-200 flex flex-col">
+            <div class="overflow-hidden aspect-[4/3] bg-brand-black">
+              <img
+                src="images/waddles-silt-fence.jpg"
+                alt="Staked waddle tubes paired with trenched silt fence between finished homes and an active lot"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="p-5 flex-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-red">Lot Boundaries</span>
+              <h4 class="text-lg font-extrabold text-brand-black mt-1">Staked Waddle Tubes &amp; Silt Fence</h4>
+              <p class="text-gray-600 text-sm mt-1.5 leading-relaxed">
+                Staked waddle tubes paired with trenched silt fence to protect neighboring finished homes during active builds.
+              </p>
+            </figcaption>
+          </figure>
+
+          <!-- Photo 5: Concrete Washout Setup -->
+          <figure class="group bg-brand-light rounded-xl overflow-hidden shadow-md border border-gray-200 flex flex-col md:col-span-2 lg:col-span-2">
+            <div class="overflow-hidden aspect-[4/3] lg:aspect-[16/7] bg-brand-black">
+              <img
+                src="images/concrete-washout.jpg"
+                alt="Containment pit built for job-site concrete washout setup and cleanout"
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                loading="lazy"
+              >
+            </div>
+            <figcaption class="p-5 flex-1">
+              <span class="text-xs font-bold uppercase tracking-wider text-brand-red">Other Site Services</span>
+              <h4 class="text-lg font-extrabold text-brand-black mt-1">Concrete Washout Setup &amp; Cleanout</h4>
+              <p class="text-gray-600 text-sm mt-1.5 leading-relaxed">
+                Dedicated concrete washout containment built to keep alkaline runoff out of storm drains and soil—with full cleanout service when complete.
+              </p>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
     <!-- Products Coming Soon Section -->
-    <section id="products" class="py-20 bg-white border-t border-gray-200">
+    <section id="products" class="py-20 bg-brand-light border-t border-gray-200">
       <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="bg-brand-black text-white rounded-2xl p-10 sm:p-14 text-center shadow-xl border border-brand-dark relative overflow-hidden">
           <div class="inline-flex items-center px-3.5 py-1 rounded-full bg-brand-red/20 border border-brand-red/40 text-brand-red text-xs font-bold uppercase tracking-widest mb-5">
@@ -539,15 +663,23 @@
   <footer class="bg-brand-black pt-16 pb-8 border-t border-brand-dark text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-        <!-- Brand Column -->
+        <!-- Brand Column (Dark Logo with typographic fallback) -->
         <div>
-          <a href="#top" class="flex flex-col mb-4">
-            <span class="font-extrabold text-2xl tracking-tight text-white uppercase">
-              R.E.B.T. <span class="text-brand-red">Construction, LLC</span>
-            </span>
-            <span class="text-xs font-semibold tracking-wider text-brand-red uppercase mt-1">
-              The Tri-State's Erosion Control Experts
-            </span>
+          <a href="#top" class="inline-block mb-4" aria-label="R.E.B.T. Construction, LLC Home">
+            <img
+              src="images/rebt-logo-dark.png"
+              alt="R.E.B.T. Construction, LLC Logo"
+              class="h-14 w-auto object-contain"
+              onerror="this.style.display='none'; document.getElementById('footer-logo-fallback').classList.remove('hidden');"
+            >
+            <div id="footer-logo-fallback" class="hidden flex flex-col">
+              <span class="font-extrabold text-2xl tracking-tight text-white uppercase">
+                R.E.B.T. <span class="text-brand-red">Construction, LLC</span>
+              </span>
+              <span class="text-xs font-semibold tracking-wider text-brand-red uppercase mt-1">
+                The Tri-State's Erosion Control Experts
+              </span>
+            </div>
           </a>
           <p class="text-gray-400 text-sm max-w-xs leading-relaxed">
             Family-owned erosion and sediment control specialists based in Union, Kentucky since 2004.
@@ -560,6 +692,7 @@
           <ul class="space-y-2 text-sm">
             <li><a href="#about" class="text-gray-400 hover:text-brand-red transition-colors">About Us</a></li>
             <li><a href="#services" class="text-gray-400 hover:text-brand-red transition-colors">Services</a></li>
+            <li><a href="#gallery" class="text-gray-400 hover:text-brand-red transition-colors">Projects &amp; Field Gallery</a></li>
             <li><a href="#products" class="text-gray-400 hover:text-brand-red transition-colors">Products Coming Soon</a></li>
             <li><a href="#values" class="text-gray-400 hover:text-brand-red transition-colors">Core Values</a></li>
             <li><a href="#contact" class="text-gray-400 hover:text-brand-red transition-colors">Request a Site Assessment</a></li>
