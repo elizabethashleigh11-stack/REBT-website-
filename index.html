@@ -5,18 +5,40 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Tri-State's Erosion Control Experts | R.E.B.T. Construction, LLC</title>
   <meta name="description" content="R.E.B.T. Construction, LLC — The Tri-State's erosion control experts serving Northern Kentucky, the Ohio Valley, Greater Cincinnati, and portions of Indiana since 2004.">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23DC2626'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-size='34' font-weight='800' fill='white'%3ER%3C/text%3E%3C/svg%3E">
 
-  <!-- Compiled Tailwind CSS -->
-  <link href="styles.css" rel="stylesheet">
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              black: '#0A0A0A',
+              charcoal: '#171717',
+              dark: '#262626',
+              red: '#DC2626',
+              redDark: '#B91C1C',
+              light: '#F8FAFC'
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Font Awesome Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+
+  <!-- Supabase JS v2 -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
   <style>
     .hero-bg {
       background-color: #0A0A0A;
       background-image:
         linear-gradient(to right, rgba(10, 10, 10, 0.90) 0%, rgba(10, 10, 10, 0.72) 55%, rgba(10, 10, 10, 0.55) 100%),
-        url('images/hero-image.jpg'),
-        url('images/hero-image.svg');
+        url('images/hero-image.jpg');
       background-size: cover;
       background-position: center;
     }
@@ -40,13 +62,13 @@
   <header id="site-header" class="fixed top-0 left-0 w-full bg-white/95 backdrop-blur-sm shadow-sm border-b border-gray-200 z-50 transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="header-inner flex justify-between items-center h-20">
-        <!-- Brand Logo (with typographic fallback if image is not yet uploaded) -->
+        <!-- Brand Logo (with text fallback if image is not yet uploaded) -->
         <a href="#top" class="flex items-center gap-3" aria-label="R.E.B.T. Construction, LLC Home">
           <img
             src="images/rebt-logo.jpg"
             alt="REBT Construction — Est. 2004"
             class="header-logo h-14 sm:h-16 w-auto object-contain transition-all duration-300"
-            onerror="this.onerror=null; this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');"
+            onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');"
           >
           <div id="header-logo-fallback" class="hidden flex flex-col">
             <span class="font-extrabold text-xl sm:text-2xl tracking-tight text-brand-black uppercase leading-none">
@@ -170,7 +192,6 @@
                 src="images/about-crew.jpg"
                 alt="R.E.B.T. Construction red dump truck and family team member"
                 class="w-full h-[380px] sm:h-[420px] object-cover rounded-2xl shadow-xl border border-gray-200"
-                onerror="this.onerror=null; this.alt='Illustration placeholder: '+this.alt; this.src='images/about-crew.svg';"
               >
               <div class="absolute -bottom-5 -left-3 sm:-left-5 bg-brand-red text-white px-6 py-4 rounded-xl shadow-lg">
                 <p class="text-3xl font-extrabold leading-none">20+</p>
@@ -198,7 +219,7 @@
       </div>
     </section>
 
-    <!-- Services Section (Tim's 3-Category Structure) -->
+    <!-- Services Section -->
     <section id="services" class="py-20 bg-brand-light border-t border-gray-200">
       <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="text-center mb-16">
@@ -325,7 +346,6 @@
                 src="images/before-curb.jpg"
                 alt="Curb-line waddle tubes, inlet protection, and hillside silt fence along paved subdivision road"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                onerror="this.onerror=null; this.alt='Illustration placeholder: '+this.alt; this.src='images/before-curb.svg';"
                 loading="lazy"
               >
             </div>
@@ -345,7 +365,6 @@
                 src="images/after-inlet.jpg"
                 alt="Close-up of geotextile fabric and filter sock installed over a double storm drain catch basin"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                onerror="this.onerror=null; this.alt='Illustration placeholder: '+this.alt; this.src='images/after-inlet.svg';"
                 loading="lazy"
               >
             </div>
@@ -365,7 +384,6 @@
                 src="images/fleet.jpg"
                 alt="Trenched silt fence installed along a retention pond beside an active residential build"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                onerror="this.onerror=null; this.alt='Illustration placeholder: '+this.alt; this.src='images/fleet.svg';"
                 loading="lazy"
               >
             </div>
@@ -385,7 +403,6 @@
                 src="images/waddles-silt-fence.jpg"
                 alt="Staked waddle tubes paired with trenched silt fence between finished homes and an active lot"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                onerror="this.onerror=null; this.alt='Illustration placeholder: '+this.alt; this.src='images/waddles-silt-fence.svg';"
                 loading="lazy"
               >
             </div>
@@ -405,7 +422,6 @@
                 src="images/concrete-washout.jpg"
                 alt="Containment pit built for job-site concrete washout setup and cleanout"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
-                onerror="this.onerror=null; this.alt='Illustration placeholder: '+this.alt; this.src='images/concrete-washout.svg';"
                 loading="lazy"
               >
             </div>
@@ -454,7 +470,6 @@
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          <!-- Value 1 -->
           <article class="bg-brand-charcoal border border-brand-dark rounded-xl p-7">
             <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-brand-black border border-brand-dark mb-5">
               <i class="fas fa-shield-alt text-xl text-brand-red" aria-hidden="true"></i>
@@ -465,7 +480,6 @@
             </p>
           </article>
 
-          <!-- Value 2 -->
           <article class="bg-brand-charcoal border border-brand-dark rounded-xl p-7">
             <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-brand-black border border-brand-dark mb-5">
               <i class="fas fa-hands-helping text-xl text-brand-red" aria-hidden="true"></i>
@@ -476,7 +490,6 @@
             </p>
           </article>
 
-          <!-- Value 3 -->
           <article class="bg-brand-charcoal border border-brand-dark rounded-xl p-7">
             <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-brand-black border border-brand-dark mb-5">
               <i class="fas fa-hammer text-xl text-brand-red" aria-hidden="true"></i>
@@ -487,7 +500,6 @@
             </p>
           </article>
 
-          <!-- Value 4 -->
           <article class="bg-brand-charcoal border border-brand-dark rounded-xl p-7">
             <div class="inline-flex items-center justify-center w-14 h-14 rounded-full bg-brand-black border border-brand-dark mb-5">
               <i class="fas fa-cross text-xl text-brand-red" aria-hidden="true"></i>
@@ -647,15 +659,17 @@
   <footer class="bg-brand-black pt-16 pb-8 border-t border-brand-dark text-white">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
       <div class="grid grid-cols-1 md:grid-cols-3 gap-12 mb-12">
-        <!-- Brand Column (Dark Logo with typographic fallback) -->
+        <!-- Brand Column (Official Logo in crisp white badge + text fallback) -->
         <div>
           <a href="#top" class="inline-block mb-4" aria-label="R.E.B.T. Construction, LLC Home">
-            <img
-              src="images/rebt-logo-dark.png"
-              alt="R.E.B.T. Construction, LLC Logo"
-              class="h-14 w-auto object-contain"
-              onerror="this.onerror=function(){this.style.display='none'; document.getElementById('footer-logo-fallback').classList.remove('hidden');}; this.src='images/rebt-logo-dark.svg';"
-            >
+            <div id="footer-logo-wrap" class="inline-block bg-white px-3 py-1.5 rounded-lg">
+              <img
+                src="images/rebt-logo.jpg"
+                alt="REBT Construction — Est. 2004"
+                class="h-14 w-auto object-contain"
+                onerror="document.getElementById('footer-logo-wrap').style.display='none'; document.getElementById('footer-logo-fallback').classList.remove('hidden');"
+              >
+            </div>
             <div id="footer-logo-fallback" class="hidden flex flex-col">
               <span class="font-extrabold text-2xl tracking-tight text-white uppercase">
                 R.E.B.T. <span class="text-brand-red">Construction, LLC</span>
@@ -736,35 +750,7 @@
     // 4. Supabase Client Setup
     const SUPABASE_URL = 'https://lfedticwaxfyweedglci.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxmZWR0aWN3YXhmeXdlZWRnbGNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMzMzE2NDUsImV4cCI6MjEwODkwNzY0NX0.5TGnN7f7vkeQiT21i4KhXp32YBwX-JW_coxpiLpv0aI';
-    const supabaseClient = {
-      from(table) {
-        return {
-          async insert(rows) {
-            try {
-              const response = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
-                method: 'POST',
-                headers: {
-                  apikey: SUPABASE_ANON_KEY,
-                  Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-                  'Content-Type': 'application/json',
-                  Prefer: 'return=minimal'
-                },
-                body: JSON.stringify(rows)
-              });
-
-              if (!response.ok) {
-                let details = {};
-                try { details = await response.json(); } catch (_) {}
-                return { error: { code: details.code, message: details.message } };
-              }
-              return { error: null };
-            } catch (_) {
-              return { error: { code: 'NETWORK', message: 'Unable to connect' } };
-            }
-          }
-        };
-      }
-    };
+    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
 
     // 5. Newsletter Form Handler
     const newsletterForm = document.getElementById('newsletter-form');
@@ -779,14 +765,6 @@
       newsletterBtn.disabled = true;
       newsletterBtn.textContent = 'Subscribing...';
       newsletterStatus.className = 'hidden';
-
-      if (!supabaseClient) {
-        newsletterBtn.disabled = false;
-        newsletterBtn.textContent = 'Subscribe';
-        newsletterStatus.textContent = 'Unable to connect right now. Please email info@rebtconstruction.com.';
-        newsletterStatus.className = 'text-sm font-semibold text-brand-red mt-3';
-        return;
-      }
 
       const { error } = await supabaseClient
         .from('newsletter_subscribers')
@@ -828,14 +806,6 @@
       contactBtn.disabled = true;
       contactBtn.textContent = 'Submitting...';
       contactStatus.className = 'hidden';
-
-      if (!supabaseClient) {
-        contactBtn.disabled = false;
-        contactBtn.textContent = 'Request a Site Assessment';
-        contactStatus.textContent = 'Unable to send right now. Please call (859) 380-9413 or email info@rebtconstruction.com.';
-        contactStatus.className = 'text-sm font-semibold text-center text-brand-red';
-        return;
-      }
 
       const { error } = await supabaseClient
         .from('site_assessments')
