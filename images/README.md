@@ -6,7 +6,7 @@ or placeholder logo will appear instead.
 
 | Filename | What to upload |
 | --- | --- |
-| `rebt-logo.png` | Company logo for the light header |
+| `rebt-logo.jpg` | Company logo for the light header |
 | `rebt-logo-dark.png` | Company logo for the dark footer |
 | `hero-image.jpg` | Wide photo for the top of the homepage |
 | `about-crew.jpg` | Photo of the crew or truck for the About section |
@@ -16,11 +16,11 @@ or placeholder logo will appear instead.
 | `waddles-silt-fence.jpg` | Staked waddle tubes and silt fence |
 | `concrete-washout.jpg` | Concrete washout setup |
 
-Use actual PNG files for the logos and JPEG files for the photos. Names are
-case-sensitive; changing a file's extension alone does not convert it. A
-transparent background is useful for logos, and landscape photos work best.
-You can upload files one at a time. The existing `.svg` files are placeholders
-and can stay in this folder.
+Use an actual JPEG file for the light-header logo and photos, and a PNG file
+for the dark-footer logo. Names are case-sensitive; changing a file's extension
+alone does not convert it. Landscape photos work best. You can upload files one
+at a time. The existing `.svg` files are placeholders and can stay in this
+folder.
 
 ## Upload on GitHub
 
