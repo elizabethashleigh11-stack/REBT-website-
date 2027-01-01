@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700">
+  <rect width="900" height="700" fill="#71806b"/>
+  <rect y="0" width="900" height="250" fill="#c4ccc9"/>
+  <rect y="250" width="900" height="450" fill="#8e9a78"/>
+  <rect y="540" width="900" height="160" fill="#9a9a91"/>
+  <rect y="525" width="900" height="32" fill="#d4d1c5"/>
+  <g fill="#c4ae75" stroke="#8d794e" stroke-width="8">
+    <ellipse cx="150" cy="450" rx="65" ry="24"/><ellipse cx="280" cy="430" rx="65" ry="24"/>
+    <ellipse cx="410" cy="448" rx="65" ry="24"/><ellipse cx="540" cy="420" rx="65" ry="24"/>
+  </g>
+  <g stroke="#d7d1be" stroke-width="16"><path d="M0 370L900 370"/><path d="M100 370V520 M250 370V520 M400 370V520 M550 370V520 M700 370V520"/></g>
+</svg>

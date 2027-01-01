@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="700" viewBox="0 0 900 700">
+  <rect width="900" height="700" fill="#7f8877"/>
+  <path d="M0 520L900 430V700H0Z" fill="#8d8069"/>
+  <path d="M180 210H720L650 520H250Z" fill="#c7c3b5" stroke="#777a70" stroke-width="16"/>
+  <path d="M250 520H650L610 610H290Z" fill="#5d5f58"/>
+  <rect x="280" y="260" width="340" height="220" rx="12" fill="#b5b2a7"/>
+  <text x="450" y="350" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="800" fill="#b91c1c">CONCRETE</text>
+  <text x="450" y="405" text-anchor="middle" font-family="Arial, sans-serif" font-size="42" font-weight="800" fill="#b91c1c">WASHOUT</text>
+  <g stroke="#d2d0c4" stroke-width="14"><path d="M40 620H860"/></g>
+</svg>

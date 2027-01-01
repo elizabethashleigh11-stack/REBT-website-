@@ -5,40 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>The Tri-State's Erosion Control Experts | R.E.B.T. Construction, LLC</title>
   <meta name="description" content="R.E.B.T. Construction, LLC — The Tri-State's erosion control experts serving Northern Kentucky, the Ohio Valley, Greater Cincinnati, and portions of Indiana since 2004.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23DC2626'/%3E%3Ctext x='32' y='43' text-anchor='middle' font-family='Arial' font-size='34' font-weight='800' fill='white'%3ER%3C/text%3E%3C/svg%3E">
 
-  <!-- Tailwind CSS -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              black: '#0A0A0A',
-              charcoal: '#171717',
-              dark: '#262626',
-              red: '#DC2626',
-              redDark: '#B91C1C',
-              light: '#F8FAFC'
-            }
-          }
-        }
-      }
-    }
-  </script>
-
-  <!-- Font Awesome Icons -->
-  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
-
-  <!-- Supabase JS v2 -->
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <!-- Compiled Tailwind CSS -->
+  <link href="styles.css" rel="stylesheet">
 
   <style>
     .hero-bg {
       background-color: #0A0A0A;
       background-image:
         linear-gradient(to right, rgba(10, 10, 10, 0.90) 0%, rgba(10, 10, 10, 0.72) 55%, rgba(10, 10, 10, 0.55) 100%),
-        url('images/hero-image.jpg');
+        url('images/hero-image.svg');
       background-size: cover;
       background-position: center;
     }
@@ -65,7 +42,7 @@
         <!-- Brand Logo (with typographic fallback if image is not yet uploaded) -->
         <a href="#top" class="flex items-center gap-3" aria-label="R.E.B.T. Construction, LLC Home">
           <img
-            src="images/rebt-logo.png"
+            src="images/rebt-logo.svg"
             alt="R.E.B.T. Construction, LLC Logo"
             class="header-logo h-12 sm:h-14 w-auto object-contain transition-all duration-300"
             onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');"
@@ -189,7 +166,7 @@
           <div class="lg:col-span-6">
             <div class="relative">
               <img
-                src="images/about-crew.jpg"
+                src="images/about-crew.svg"
                 alt="R.E.B.T. Construction red dump truck and family team member"
                 class="w-full h-[380px] sm:h-[420px] object-cover rounded-2xl shadow-xl border border-gray-200"
               >
@@ -343,7 +320,7 @@
           <figure class="group bg-brand-light rounded-xl overflow-hidden shadow-md border border-gray-200 flex flex-col">
             <div class="overflow-hidden aspect-[4/3] bg-brand-black">
               <img
-                src="images/before-curb.jpg"
+                src="images/before-curb.svg"
                 alt="Curb-line waddle tubes, inlet protection, and hillside silt fence along paved subdivision road"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
@@ -362,7 +339,7 @@
           <figure class="group bg-brand-light rounded-xl overflow-hidden shadow-md border border-gray-200 flex flex-col">
             <div class="overflow-hidden aspect-[4/3] bg-brand-black">
               <img
-                src="images/after-inlet.jpg"
+                src="images/after-inlet.svg"
                 alt="Close-up of geotextile fabric and filter sock installed over a double storm drain catch basin"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
@@ -381,7 +358,7 @@
           <figure class="group bg-brand-light rounded-xl overflow-hidden shadow-md border border-gray-200 flex flex-col">
             <div class="overflow-hidden aspect-[4/3] bg-brand-black">
               <img
-                src="images/fleet.jpg"
+                src="images/fleet.svg"
                 alt="Trenched silt fence installed along a retention pond beside an active residential build"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
@@ -400,7 +377,7 @@
           <figure class="group bg-brand-light rounded-xl overflow-hidden shadow-md border border-gray-200 flex flex-col">
             <div class="overflow-hidden aspect-[4/3] bg-brand-black">
               <img
-                src="images/waddles-silt-fence.jpg"
+                src="images/waddles-silt-fence.svg"
                 alt="Staked waddle tubes paired with trenched silt fence between finished homes and an active lot"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
@@ -419,7 +396,7 @@
           <figure class="group bg-brand-light rounded-xl overflow-hidden shadow-md border border-gray-200 flex flex-col md:col-span-2 lg:col-span-2">
             <div class="overflow-hidden aspect-[4/3] lg:aspect-[16/7] bg-brand-black">
               <img
-                src="images/concrete-washout.jpg"
+                src="images/concrete-washout.svg"
                 alt="Containment pit built for job-site concrete washout setup and cleanout"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
                 loading="lazy"
@@ -667,7 +644,7 @@
         <div>
           <a href="#top" class="inline-block mb-4" aria-label="R.E.B.T. Construction, LLC Home">
             <img
-              src="images/rebt-logo-dark.png"
+              src="images/rebt-logo-dark.svg"
               alt="R.E.B.T. Construction, LLC Logo"
               class="h-14 w-auto object-contain"
               onerror="this.style.display='none'; document.getElementById('footer-logo-fallback').classList.remove('hidden');"
@@ -752,7 +729,35 @@
     // 4. Supabase Client Setup
     const SUPABASE_URL = 'https://lfedticwaxfyweedglci.supabase.co';
     const SUPABASE_ANON_KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImxmZWR0aWN3YXhmeXdlZWRnbGNpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTMzMzE2NDUsImV4cCI6MjEwODkwNzY0NX0.5TGnN7f7vkeQiT21i4KhXp32YBwX-JW_coxpiLpv0aI';
-    const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    const supabaseClient = {
+      from(table) {
+        return {
+          async insert(rows) {
+            try {
+              const response = await fetch(`${SUPABASE_URL}/rest/v1/${table}`, {
+                method: 'POST',
+                headers: {
+                  apikey: SUPABASE_ANON_KEY,
+                  Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
+                  'Content-Type': 'application/json',
+                  Prefer: 'return=minimal'
+                },
+                body: JSON.stringify(rows)
+              });
+
+              if (!response.ok) {
+                let details = {};
+                try { details = await response.json(); } catch (_) {}
+                return { error: { code: details.code, message: details.message } };
+              }
+              return { error: null };
+            } catch (_) {
+              return { error: { code: 'NETWORK', message: 'Unable to connect' } };
+            }
+          }
+        };
+      }
+    };
 
     // 5. Newsletter Form Handler
     const newsletterForm = document.getElementById('newsletter-form');
@@ -767,6 +772,14 @@
       newsletterBtn.disabled = true;
       newsletterBtn.textContent = 'Subscribing...';
       newsletterStatus.className = 'hidden';
+
+      if (!supabaseClient) {
+        newsletterBtn.disabled = false;
+        newsletterBtn.textContent = 'Subscribe';
+        newsletterStatus.textContent = 'Unable to connect right now. Please email info@rebtconstruction.com.';
+        newsletterStatus.className = 'text-sm font-semibold text-brand-red mt-3';
+        return;
+      }
 
       const { error } = await supabaseClient
         .from('newsletter_subscribers')
@@ -808,6 +821,14 @@
       contactBtn.disabled = true;
       contactBtn.textContent = 'Submitting...';
       contactStatus.className = 'hidden';
+
+      if (!supabaseClient) {
+        contactBtn.disabled = false;
+        contactBtn.textContent = 'Request a Site Assessment';
+        contactStatus.textContent = 'Unable to send right now. Please call (859) 380-9413 or email info@rebtconstruction.com.';
+        contactStatus.className = 'text-sm font-semibold text-center text-brand-red';
+        return;
+      }
 
       const { error } = await supabaseClient
         .from('site_assessments')

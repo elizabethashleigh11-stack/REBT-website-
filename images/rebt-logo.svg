@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="520" height="120" viewBox="0 0 520 120" role="img" aria-labelledby="title desc">
+  <title id="title">R.E.B.T. Construction</title>
+  <desc id="desc">R.E.B.T. Construction, LLC wordmark</desc>
+  <rect width="520" height="120" rx="12" fill="#ffffff"/>
+  <rect x="8" y="8" width="104" height="104" rx="10" fill="#dc2626"/>
+  <text x="60" y="79" text-anchor="middle" font-family="Arial, Helvetica, sans-serif" font-size="48" font-weight="800" fill="#ffffff">R</text>
+  <text x="132" y="64" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="800" letter-spacing="-1" fill="#171717">R.E.B.T.</text>
+  <text x="333" y="64" font-family="Arial, Helvetica, sans-serif" font-size="42" font-weight="800" letter-spacing="-1" fill="#dc2626">LLC</text>
+  <text x="132" y="94" font-family="Arial, Helvetica, sans-serif" font-size="21" font-weight="700" letter-spacing="4" fill="#525252">CONSTRUCTION</text>
+</svg>
