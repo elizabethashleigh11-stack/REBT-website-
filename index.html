@@ -15,6 +15,7 @@
       background-color: #0A0A0A;
       background-image:
         linear-gradient(to right, rgba(10, 10, 10, 0.90) 0%, rgba(10, 10, 10, 0.72) 55%, rgba(10, 10, 10, 0.55) 100%),
+        url('images/hero-image.jpg'),
         url('images/hero-image.svg');
       background-size: cover;
       background-position: center;
@@ -42,10 +43,10 @@
         <!-- Brand Logo (with typographic fallback if image is not yet uploaded) -->
         <a href="#top" class="flex items-center gap-3" aria-label="R.E.B.T. Construction, LLC Home">
           <img
-            src="images/rebt-logo.svg"
+            src="images/rebt-logo.png"
             alt="R.E.B.T. Construction, LLC Logo"
             class="header-logo h-12 sm:h-14 w-auto object-contain transition-all duration-300"
-            onerror="this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');"
+            onerror="this.onerror=function(){this.style.display='none'; document.getElementById('header-logo-fallback').classList.remove('hidden');}; this.src='images/rebt-logo.svg';"
           >
           <div id="header-logo-fallback" class="hidden flex flex-col">
             <span class="font-extrabold text-xl sm:text-2xl tracking-tight text-brand-black uppercase leading-none">
@@ -166,9 +167,10 @@
           <div class="lg:col-span-6">
             <div class="relative">
               <img
-                src="images/about-crew.svg"
+                src="images/about-crew.jpg"
                 alt="R.E.B.T. Construction red dump truck and family team member"
                 class="w-full h-[380px] sm:h-[420px] object-cover rounded-2xl shadow-xl border border-gray-200"
+                onerror="this.onerror=null; this.alt='Illustration placeholder: '+this.alt; this.src='images/about-crew.svg';"
               >
               <div class="absolute -bottom-5 -left-3 sm:-left-5 bg-brand-red text-white px-6 py-4 rounded-xl shadow-lg">
                 <p class="text-3xl font-extrabold leading-none">20+</p>
@@ -320,9 +322,10 @@
           <figure class="group bg-brand-light rounded-xl overflow-hidden shadow-md border border-gray-200 flex flex-col">
             <div class="overflow-hidden aspect-[4/3] bg-brand-black">
               <img
-                src="images/before-curb.svg"
+                src="images/before-curb.jpg"
                 alt="Curb-line waddle tubes, inlet protection, and hillside silt fence along paved subdivision road"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onerror="this.onerror=null; this.alt='Illustration placeholder: '+this.alt; this.src='images/before-curb.svg';"
                 loading="lazy"
               >
             </div>
@@ -339,9 +342,10 @@
           <figure class="group bg-brand-light rounded-xl overflow-hidden shadow-md border border-gray-200 flex flex-col">
             <div class="overflow-hidden aspect-[4/3] bg-brand-black">
               <img
-                src="images/after-inlet.svg"
+                src="images/after-inlet.jpg"
                 alt="Close-up of geotextile fabric and filter sock installed over a double storm drain catch basin"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onerror="this.onerror=null; this.alt='Illustration placeholder: '+this.alt; this.src='images/after-inlet.svg';"
                 loading="lazy"
               >
             </div>
@@ -358,9 +362,10 @@
           <figure class="group bg-brand-light rounded-xl overflow-hidden shadow-md border border-gray-200 flex flex-col">
             <div class="overflow-hidden aspect-[4/3] bg-brand-black">
               <img
-                src="images/fleet.svg"
+                src="images/fleet.jpg"
                 alt="Trenched silt fence installed along a retention pond beside an active residential build"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onerror="this.onerror=null; this.alt='Illustration placeholder: '+this.alt; this.src='images/fleet.svg';"
                 loading="lazy"
               >
             </div>
@@ -377,9 +382,10 @@
           <figure class="group bg-brand-light rounded-xl overflow-hidden shadow-md border border-gray-200 flex flex-col">
             <div class="overflow-hidden aspect-[4/3] bg-brand-black">
               <img
-                src="images/waddles-silt-fence.svg"
+                src="images/waddles-silt-fence.jpg"
                 alt="Staked waddle tubes paired with trenched silt fence between finished homes and an active lot"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onerror="this.onerror=null; this.alt='Illustration placeholder: '+this.alt; this.src='images/waddles-silt-fence.svg';"
                 loading="lazy"
               >
             </div>
@@ -396,9 +402,10 @@
           <figure class="group bg-brand-light rounded-xl overflow-hidden shadow-md border border-gray-200 flex flex-col md:col-span-2 lg:col-span-2">
             <div class="overflow-hidden aspect-[4/3] lg:aspect-[16/7] bg-brand-black">
               <img
-                src="images/concrete-washout.svg"
+                src="images/concrete-washout.jpg"
                 alt="Containment pit built for job-site concrete washout setup and cleanout"
                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                onerror="this.onerror=null; this.alt='Illustration placeholder: '+this.alt; this.src='images/concrete-washout.svg';"
                 loading="lazy"
               >
             </div>
@@ -644,10 +651,10 @@
         <div>
           <a href="#top" class="inline-block mb-4" aria-label="R.E.B.T. Construction, LLC Home">
             <img
-              src="images/rebt-logo-dark.svg"
+              src="images/rebt-logo-dark.png"
               alt="R.E.B.T. Construction, LLC Logo"
               class="h-14 w-auto object-contain"
-              onerror="this.style.display='none'; document.getElementById('footer-logo-fallback').classList.remove('hidden');"
+              onerror="this.onerror=function(){this.style.display='none'; document.getElementById('footer-logo-fallback').classList.remove('hidden');}; this.src='images/rebt-logo-dark.svg';"
             >
             <div id="footer-logo-fallback" class="hidden flex flex-col">
               <span class="font-extrabold text-2xl tracking-tight text-white uppercase">

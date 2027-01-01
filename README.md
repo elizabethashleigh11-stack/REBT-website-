@@ -2,6 +2,8 @@
 
 A static website for R.E.B.T. Construction, LLC.
 
+To add the company logos and project photos, see [images/README.md](images/README.md).
+
 ## Preview locally
 
 From this directory, run:
